@@ -38,16 +38,18 @@
     }
   },
   "nav": {
+    "logoTop": "PORTA",
+    "logoBottom": "FOLIO",
     "ariaLabel": "Navegación principal",
     "openMenuAria": "Abrir menú de navegación",
     "closeMenuAria": "Cerrar menú de navegación",
     "languageSwitcherAria": "Seleccionar idioma",
     "items": {
-      "about": "SOBRE MI",
+      "about": "SOBRE MÍ",
       "experience": "EXPERIENCIA",
       "projects": "PROYECTOS",
-      "education": "EDUCACION",
-      "skills": "SKILLS",
+      "education": "EDUCACIÓN",
+      "skills": "HABILIDADES",
       "contact": "CONTACTO"
     }
   },
@@ -63,10 +65,10 @@
     }
   },
   "about": {
-    "title": "SOBRE MI",
+    "title": "SOBRE MÍ",
     "paragraphs": [
-      "Soy Ingeniero de Software enfocado en diseñar y construir soluciones end-to-end: desde la arquitectura y servicios backend escalables hasta interfaces modernas y despliegues en la nube.",
-      "Disfruto los retos técnicos y el trabajo en equipo, aplicando buenas prácticas como Domain-Driven Design y automatización para resolver problemas de negocio de forma limpia y eficiente."
+      "Soy Ingeniero de Software enfocado en diseñar y construir soluciones digitales completas, acompañando cada producto desde la idea inicial hasta su puesta en marcha con claridad y propósito.",
+      "Disfruto resolver problemas reales, trabajar en equipo y mantener las cosas simples, ordenadas y sostenibles para generar impacto duradero en las personas y en el negocio."
     ],
     "photoAlt": "Johann Camiloaga - Ingeniero de Software"
   },
@@ -75,11 +77,11 @@
     "presentLabel": "Presente",
     "skillsHeading": "Habilidades aplicadas:",
     "items": {
-      "millenniumMobility": {
+      "millennium-mobility": {
         "role": "Analista Backend Junior",
         "description": "El desarrollo de ERP multipaís unifica la información de la empresa y sedes estructurando el sistema mediante la arquitectura de Domain-Driven Design."
       },
-      "inversionesMadrisqui": {
+      "inversiones-madrisqui": {
         "role": "Desarrollador de Software",
         "description": "Participé en el despliegue de AutoHub, consolidando una arquitectura escalable y mejorando la estabilidad y experiencia del usuario. Además, desarrollé automatizaciones en Python y APIs con Express.js para optimizar procesos."
       }
@@ -105,7 +107,7 @@
         "description": "Página web responsiva para una veterinaria, donde los usuarios pueden conocer los servicios ofrecidos y dejar reseñas sobre su experiencia, mejorando la confianza de nuevos clientes.",
         "alt": "Zoonika – Landing page para veterinaria con comentarios de clientes"
       },
-      "sistema-ventas": {
+      "sales-system": {
         "title": "Sistema de Ventas",
         "description": "App de escritorio para ferreterías: gestiona inventario, ventas y análisis de ingresos fácilmente.",
         "alt": "Sistema de Ventas – Aplicación de escritorio para ferretería"
@@ -128,17 +130,25 @@
     }
   },
   "skills": {
-    "title": "SKILLS"
+    "title": "HABILIDADES"
   },
   "contact": {
     "title": "CONTACTO",
     "formAriaLabel": "Formulario de contacto",
     "fields": {
       "name": "NOMBRE",
-      "email": "EMAIL",
+      "email": "CORREO",
       "message": "MENSAJE"
     },
     "submitLabel": "ENVIAR",
+    "submittingLabel": "ENVIANDO...",
+    "privacyNote": "Tu correo solo se utilizará para responder a tu mensaje.",
+    "directEmail": {
+      "prompt": "¿Prefieres escribirme directo?",
+      "copyLabel": "COPIAR CORREO",
+      "copiedLabel": "¡CORREO COPIADO!",
+      "copyAria": "Copiar correo electrónico jgcamiloaga@gmail.com"
+    },
     "modal": {
       "closeAria": "Cerrar ventana",
       "heading": "¡Gracias por tu mensaje!",
@@ -157,6 +167,13 @@
     "githubAria": "Ver perfil completo de Johann Camiloaga en GitHub"
   },
   "common": {
-    "scrollToTopAria": "Volver arriba"
+    "scrollToTopAria": "Volver arriba",
+    "skipToContent": "Saltar al contenido principal"
+  },
+  "notFound": {
+    "title": "404 | Página no encontrada",
+    "heading": "Página no encontrada",
+    "message": "La ruta que buscas no existe o fue movida.",
+    "backHome": "Volver al inicio"
   }
 }

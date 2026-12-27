@@ -38,6 +38,8 @@
     }
   },
   "nav": {
+    "logoTop": "PORT",
+    "logoBottom": "FOLIO",
     "ariaLabel": "Main navigation",
     "openMenuAria": "Open navigation menu",
     "closeMenuAria": "Close navigation menu",
@@ -59,14 +61,14 @@
       "linkedinAria": "Johann Camiloaga's LinkedIn profile",
       "githubAria": "Johann Camiloaga's GitHub profile",
       "cvAria": "Download Johann Camiloaga's CV in PDF format",
-      "cvPath": "/resources/cv/CV_JohannCamiloaga.pdf"
+      "cvPath": "/resources/cv/CV_JohannCamiloaga_EN.pdf"
     }
   },
   "about": {
     "title": "ABOUT",
     "paragraphs": [
-      "I am a Software Engineer focused on designing and building end-to-end solutions: from scalable architecture and backend services to modern interfaces and cloud deployments.",
-      "I thrive on technical challenges and team collaboration, applying practices like Domain-Driven Design and automation to solve business problems cleanly and efficiently."
+      "I am a Software Engineer focused on designing and building complete digital solutions, guiding each product from the initial idea to launch with clarity and purpose.",
+      "I enjoy solving real-world problems, collaborating with teams, and keeping things simple, well-structured, and maintainable to create lasting value for users and businesses."
     ],
     "photoAlt": "Johann Camiloaga - Software Engineer"
   },
@@ -75,11 +77,11 @@
     "presentLabel": "Present",
     "skillsHeading": "Skills applied:",
     "items": {
-      "millenniumMobility": {
+      "millennium-mobility": {
         "role": "Junior Backend Analyst",
         "description": "Multi-country ERP development unifying company and branch operations by structuring the system with Domain-Driven Design architecture."
       },
-      "inversionesMadrisqui": {
+      "inversiones-madrisqui": {
         "role": "Software Developer",
         "description": "Participated in the deployment of AutoHub, consolidating a scalable architecture and improving system stability and user experience. Built Python automations and Express.js APIs to streamline workflows."
       }
@@ -105,7 +107,7 @@
         "description": "Responsive veterinary clinic website where visitors can explore services and leave experience reviews to build trust with new clients.",
         "alt": "Zoonika – Responsive veterinary landing page with customer reviews"
       },
-      "sistema-ventas": {
+      "sales-system": {
         "title": "Sales System",
         "description": "Desktop application for hardware stores to manage inventory, sales, and revenue analytics effortlessly.",
         "alt": "Sales System – Desktop application for hardware stores"
@@ -139,6 +141,14 @@
       "message": "MESSAGE"
     },
     "submitLabel": "SEND",
+    "submittingLabel": "SENDING...",
+    "privacyNote": "Your email will only be used to reply to your message.",
+    "directEmail": {
+      "prompt": "Prefer to email directly?",
+      "copyLabel": "COPY EMAIL",
+      "copiedLabel": "EMAIL COPIED!",
+      "copyAria": "Copy email address jgcamiloaga@gmail.com"
+    },
     "modal": {
       "closeAria": "Close dialog",
       "heading": "Thank you for your message!",
@@ -157,6 +167,13 @@
     "githubAria": "View Johann Camiloaga's full profile on GitHub"
   },
   "common": {
-    "scrollToTopAria": "Back to top"
+    "scrollToTopAria": "Back to top",
+    "skipToContent": "Skip to main content"
+  },
+  "notFound": {
+    "title": "404 | Page Not Found",
+    "heading": "Page not found",
+    "message": "The page you are looking for does not exist or has been moved.",
+    "backHome": "Back to home"
   }
 }

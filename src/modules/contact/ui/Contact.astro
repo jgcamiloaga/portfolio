@@ -30,6 +30,7 @@ const contactCopy = getDictionary(locale).contact;
       data-error-message={contactCopy.errors.messageRequired}
       data-error-invalid={contactCopy.errors.invalidForm}
       data-error-send={contactCopy.errors.sendError}
+      data-submitting-label={contactCopy.submittingLabel}
     >
       <div class="form-group">
         <input type="text" id="name" name="name" required autocomplete="name" />
@@ -43,13 +44,52 @@ const contactCopy = getDictionary(locale).contact;
         <textarea id="message" name="message" required autocomplete="off"></textarea>
         <label for="message">{contactCopy.fields.message}</label>
       </div>
+      <div class="form-honeypot" aria-hidden="true">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+      </div>
+      <p
+        id="form-error"
+        class="form-error"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+        hidden
+      ></p>
       <button type="submit" class="submit-button">{contactCopy.submitLabel}</button>
+      <p class="form-privacy-note">{contactCopy.privacyNote}</p>
     </form>
 
-    <!-- Modal de confirmación -->
+    <div class="direct-email scroll-animation from-bottom delay-2">
+      <p class="direct-email-prompt">{contactCopy.directEmail.prompt}</p>
+      <div class="direct-email-actions">
+        <a href="mailto:jgcamiloaga@gmail.com" class="direct-email-link">
+          jgcamiloaga@gmail.com
+        </a>
+        <button
+          type="button"
+          id="copy-email-btn"
+          class="copy-email-button"
+          data-email="jgcamiloaga@gmail.com"
+          data-copy-label={contactCopy.directEmail.copyLabel}
+          data-copied-label={contactCopy.directEmail.copiedLabel}
+          aria-label={contactCopy.directEmail.copyAria}
+        >
+          {contactCopy.directEmail.copyLabel}
+        </button>
+      </div>
+      <span
+        id="copy-email-status"
+        class="direct-email-status"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></span>
+    </div>
+
+    <!-- Confirmation modal -->
     <div id="modal-confirm" class="modal-confirm" aria-modal="true" role="dialog" aria-live="polite" aria-atomic="true" tabindex="-1" style="display:none;">
       <div class="modal-content">
-        <span class="modal-close" id="modal-close" tabindex="0" aria-label={contactCopy.modal.closeAria}>&times;</span>
+        <button type="button" class="modal-close" id="modal-close" aria-label={contactCopy.modal.closeAria}>&times;</button>
         <h3>{contactCopy.modal.heading}</h3>
         <p>{contactCopy.modal.body}</p>
       </div>

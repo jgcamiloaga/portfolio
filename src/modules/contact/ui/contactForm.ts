@@ -14,6 +14,25 @@ export function initializeContactForm(
   contactForm.classList.add("scroll-animation", "from-bottom");
 
   const formGroups = contactForm.querySelectorAll<HTMLElement>(".form-group");
+  const errorElement = contactForm.querySelector<HTMLElement>("#form-error");
+  const submitButton =
+    contactForm.querySelector<HTMLButtonElement>(".submit-button");
+  const originalSubmitLabel = submitButton?.textContent?.trim() ?? "";
+  let isSubmitting = false;
+
+  function showError(message: string): void {
+    if (!errorElement) return;
+    errorElement.textContent = message;
+    errorElement.hidden = false;
+  }
+
+  function clearError(): void {
+    if (!errorElement) return;
+    errorElement.textContent = "";
+    errorElement.hidden = true;
+  }
+
+  contactForm.addEventListener("reset", clearError);
 
   formGroups.forEach((group, index) => {
     group.classList.add("scroll-animation", "from-left", `delay-${index + 1}`);
@@ -24,6 +43,8 @@ export function initializeContactForm(
     const label = group.querySelector<HTMLLabelElement>("label");
 
     if (input && label) {
+      input.addEventListener("input", clearError);
+
       if (input.value.trim() !== "") {
         label.classList.add("active");
       }
@@ -52,6 +73,18 @@ export function initializeContactForm(
 
   contactForm.addEventListener("submit", async (e: SubmitEvent) => {
     e.preventDefault();
+    if (isSubmitting || submitButton?.disabled) return;
+
+    const honeypotField = contactForm.elements.namedItem("_gotcha");
+    if (
+      honeypotField instanceof HTMLInputElement &&
+      honeypotField.value.trim() !== ""
+    ) {
+      contactForm.reset();
+      return;
+    }
+
+    clearError();
 
     const nameField = contactForm.elements.namedItem("name");
     const emailField = contactForm.elements.namedItem("email");
@@ -64,19 +97,21 @@ export function initializeContactForm(
 
     const validationMessages = {
       nameRequired:
-        contactForm.dataset.errorName ?? "Por favor, ingresa tu nombre.",
+        contactForm.dataset.errorName ?? "Please enter your name.",
       emailInvalid:
         contactForm.dataset.errorEmail ??
-        "Por favor, ingresa un correo electrónico válido.",
+        "Please enter a valid email address.",
       messageRequired:
-        contactForm.dataset.errorMessage ?? "Por favor, ingresa un mensaje.",
+        contactForm.dataset.errorMessage ?? "Please enter a message.",
     };
     const invalidFormFallback =
       contactForm.dataset.errorInvalid ??
-      "Por favor, verifica los campos del formulario.";
+      "Please check the form fields.";
     const sendErrorMessage =
       contactForm.dataset.errorSend ??
-      "Hubo un problema al enviar el formulario. Intenta nuevamente.";
+      "There was a problem submitting the form. Please try again.";
+    const submittingLabel =
+      contactForm.dataset.submittingLabel ?? "SENDING...";
 
     let contactMessage: ContactMessage;
     try {
@@ -85,8 +120,15 @@ export function initializeContactForm(
         validationMessages,
       );
     } catch (error) {
-      alert(error instanceof Error ? error.message : invalidFormFallback);
+      showError(error instanceof Error ? error.message : invalidFormFallback);
       return;
+    }
+
+    isSubmitting = true;
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.setAttribute("aria-busy", "true");
+      submitButton.textContent = submittingLabel;
     }
 
     try {
@@ -105,12 +147,95 @@ export function initializeContactForm(
         if (closeBtn) closeBtn.focus();
       }
     } catch {
-      alert(sendErrorMessage);
+      showError(sendErrorMessage);
+    } finally {
+      isSubmitting = false;
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.removeAttribute("aria-busy");
+        submitButton.textContent = originalSubmitLabel;
+      }
     }
   });
 
+  initializeCopyEmail();
   initializeModalClose();
   window.dispatchEvent(new Event("scroll"));
+}
+
+async function copyTextToClipboard(text: string): Promise<boolean> {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall back to execCommand when Clipboard API is unavailable or blocked.
+    }
+  }
+
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.left = "-9999px";
+  textarea.style.top = "0";
+  textarea.style.opacity = "0";
+
+  const previousFocus =
+    document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+
+  document.body.appendChild(textarea);
+  try {
+    textarea.focus();
+    textarea.select();
+    textarea.setSelectionRange(0, textarea.value.length);
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    document.body.removeChild(textarea);
+    previousFocus?.focus();
+  }
+}
+
+function initializeCopyEmail(): void {
+  const copyBtn = document.getElementById("copy-email-btn");
+  if (!(copyBtn instanceof HTMLButtonElement)) return;
+
+  const statusElement = document.getElementById("copy-email-status");
+  const email = copyBtn.dataset.email ?? "";
+  const copyLabel =
+    copyBtn.dataset.copyLabel ?? copyBtn.textContent?.trim() ?? "";
+  const copiedLabel = copyBtn.dataset.copiedLabel ?? copyLabel;
+  let resetTimeoutId: number | undefined;
+
+  if (!email) return;
+
+  copyBtn.addEventListener("click", async () => {
+    const copied = await copyTextToClipboard(email);
+    if (!copied) return;
+
+    if (resetTimeoutId !== undefined) {
+      window.clearTimeout(resetTimeoutId);
+    }
+
+    copyBtn.classList.add("copied");
+    copyBtn.textContent = copiedLabel;
+    if (statusElement) {
+      statusElement.textContent = copiedLabel;
+    }
+
+    resetTimeoutId = window.setTimeout(() => {
+      copyBtn.classList.remove("copied");
+      copyBtn.textContent = copyLabel;
+      if (statusElement) {
+        statusElement.textContent = "";
+      }
+      resetTimeoutId = undefined;
+    }, 2500);
+  });
 }
 
 function initializeModalClose(): void {
@@ -126,13 +251,6 @@ function initializeModalClose(): void {
   }
 
   closeBtn.addEventListener("click", closeModal);
-
-  closeBtn.addEventListener("keydown", (e: KeyboardEvent) => {
-    if (e.key === "Enter" || e.key === " " || e.key === "Escape") {
-      e.preventDefault();
-      closeModal();
-    }
-  });
 
   window.addEventListener("keydown", (e: KeyboardEvent) => {
     if (modal.style.display === "flex" && e.key === "Escape") {

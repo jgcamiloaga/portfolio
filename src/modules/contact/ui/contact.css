@@ -70,6 +70,37 @@
   background-color: var(--color-surface);
 }
 
+.form-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form-error {
+  margin-bottom: 1.5rem;
+  padding: 0.85rem 1rem;
+  border: var(--border-base);
+  background-color: var(--color-ink);
+  color: var(--color-ink-inverse);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: bold;
+  line-height: 1.4;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-error::before {
+  content: "! ";
+}
+
+.form-error[hidden] {
+  display: none;
+}
+
 .submit-button {
   background-color: var(--color-ink);
   color: var(--color-ink-inverse);
@@ -108,6 +139,111 @@
 
 .submit-button:hover::before {
   transform: translateX(200%);
+}
+
+.submit-button:disabled,
+.submit-button:disabled:hover {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
+}
+
+.submit-button:disabled::before,
+.submit-button:disabled:hover::before {
+  transform: none;
+}
+
+.form-privacy-note {
+  margin-top: 0.9rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--color-ink-secondary);
+}
+
+.direct-email {
+  max-width: 600px;
+  margin: 2rem auto 0;
+  padding: 1.5rem 2rem;
+  border: var(--border-thick);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.direct-email-prompt {
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: var(--color-ink-secondary);
+}
+
+.direct-email-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.direct-email-link {
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+  cursor: pointer;
+  word-break: break-all;
+  transition: opacity var(--transition-fast);
+}
+
+.direct-email-link:hover,
+.direct-email-link:focus-visible {
+  opacity: 0.75;
+}
+
+.copy-email-button {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border: var(--border-base);
+  padding: 0.65rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-base);
+}
+
+.copy-email-button:hover,
+.copy-email-button:focus-visible {
+  background-color: var(--color-ink);
+  color: var(--color-ink-inverse);
+  transform: translate(-3px, -3px);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+.copy-email-button.copied {
+  background-color: var(--color-ink);
+  color: var(--color-ink-inverse);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-xs);
+}
+
+.direct-email-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .modal-confirm {
@@ -151,6 +287,13 @@
   color: var(--color-ink-secondary);
   margin-bottom: 2rem;
   line-height: 1.6;
+}
+
+button.modal-close {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: inherit;
 }
 
 .modal-close {
@@ -288,10 +431,38 @@
     min-height: 120px;
   }
 
+  .form-error {
+    margin-bottom: 1.25rem;
+    padding: 0.75rem 0.9rem;
+    border-width: var(--border-width-thin);
+    font-size: 0.9rem;
+    box-shadow: var(--shadow-xs);
+  }
+
   .submit-button {
     padding: 0.9rem 2rem;
     font-size: 0.95rem;
     width: 100%;
+  }
+
+  .direct-email {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    border-width: var(--border-width-base);
+    box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.15);
+  }
+
+  .direct-email-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+  }
+
+  .copy-email-button {
+    width: 100%;
+    text-align: center;
   }
 
   .modal-content {
@@ -355,14 +526,41 @@
     min-height: 100px;
   }
 
+  .form-error {
+    margin-bottom: 1rem;
+    padding: 0.65rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
   .submit-button {
     padding: 0.8rem 1.5rem;
+  }
+
+  .direct-email {
+    padding: 1.15rem 1.25rem;
+    box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.15);
+  }
+
+  .direct-email-link {
+    font-size: 0.95rem;
+  }
+
+  .copy-email-button {
+    padding: 0.65rem 1rem;
+    font-size: 0.85rem;
+    border-width: var(--border-width-thin);
   }
 }
 
 @media (max-width: 480px) {
   .contact-form {
     padding: 1.25rem;
+    border-width: var(--border-width-thin);
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.12);
+  }
+
+  .direct-email {
+    padding: 1rem 1.1rem;
     border-width: var(--border-width-thin);
     box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.12);
   }
@@ -424,7 +622,22 @@
     min-height: 90px;
   }
 
+  .form-error {
+    font-size: 0.8rem;
+    padding: 0.6rem 0.7rem;
+  }
+
   .submit-button {
     padding: 0.7rem 1.2rem;
+  }
+
+  .direct-email {
+    padding: 0.9rem 1rem;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.1);
+  }
+
+  .direct-email-prompt,
+  .direct-email-link {
+    font-size: 0.85rem;
   }
 }
