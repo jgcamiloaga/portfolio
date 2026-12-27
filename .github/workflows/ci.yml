@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -36,3 +40,12 @@ jobs:
 
       - name: Build production site
         run: pnpm build
+
+      - name: Smoke check build output
+        run: |
+          for file in dist/index.html dist/en/index.html dist/404.html dist/sitemap-index.xml; do
+            if [ ! -s "$file" ]; then
+              echo "Missing or empty build artifact: $file" >&2
+              exit 1
+            fi
+          done
