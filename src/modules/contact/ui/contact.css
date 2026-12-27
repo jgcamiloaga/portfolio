@@ -38,9 +38,19 @@
 
 .form-group input:focus,
 .form-group textarea:focus {
-  outline: none;
   box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.1);
   transform: translateY(-3px);
+}
+
+.form-group input:focus:not(:focus-visible),
+.form-group textarea:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.form-group input:focus-visible,
+.form-group textarea:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
 }
 
 .form-group textarea {
@@ -261,6 +271,10 @@
   animation: modalFadeIn 0.3s ease-out;
 }
 
+.modal-confirm[hidden] {
+  display: none;
+}
+
 .modal-content {
   background: var(--color-surface);
   padding: 3rem 2.5rem;
@@ -315,11 +329,19 @@ button.modal-close {
 }
 
 .modal-close:hover,
-.modal-close:focus {
+.modal-close:focus-visible {
   background: var(--color-ink);
   color: var(--color-ink-inverse);
   transform: scale(1.1);
+}
+
+.modal-close:focus:not(:focus-visible) {
   outline: none;
+}
+
+.modal-close:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
 }
 
 @keyframes modalFadeIn {
@@ -342,32 +364,34 @@ button.modal-close {
   }
 }
 
-.touch-device .form-group input,
-.touch-device .form-group textarea {
-  font-size: 16px;
-  padding-top: 0.8rem;
-  padding-bottom: 0.8rem;
-}
+@media (hover: none) {
+  .form-group input,
+  .form-group textarea {
+    font-size: 16px;
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+  }
 
-.touch-device .submit-button {
-  padding: 1rem 0;
-  width: 100%;
-  margin-top: 0.5rem;
-  -webkit-appearance: none;
-  appearance: none;
-  border-radius: 0;
-}
+  .submit-button {
+    padding: 1rem 0;
+    width: 100%;
+    margin-top: 0.5rem;
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 0;
+  }
 
-.touch-device .form-group input:focus,
-.touch-device .form-group textarea:focus {
-  transform: none;
-  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.1);
-}
+  .form-group input:focus,
+  .form-group textarea:focus {
+    transform: none;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.1);
+  }
 
-.touch-device .submit-button:active {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-xs);
-  background-color: var(--color-ink-secondary);
+  .submit-button:active {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-xs);
+    background-color: var(--color-ink-secondary);
+  }
 }
 
 @media (max-width: 1024px) {
@@ -589,7 +613,7 @@ button.modal-close {
 @media (max-width: 400px) {
   .contact-form {
     padding: 1.2rem;
-    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.1);
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.12);
   }
 
   .contact-form::before {
@@ -633,7 +657,7 @@ button.modal-close {
 
   .direct-email {
     padding: 0.9rem 1rem;
-    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.1);
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.12);
   }
 
   .direct-email-prompt,

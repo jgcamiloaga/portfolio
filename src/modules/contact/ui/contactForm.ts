@@ -4,14 +4,12 @@ import { FormspreeContactGateway } from "../infrastructure/FormspreeContactGatew
 
 export function initializeContactForm(
   gateway: ContactGateway = new FormspreeContactGateway(
-    import.meta.env.PUBLIC_FORMSPREE_URL,
+    import.meta.env.PUBLIC_FORMSPREE_URL ?? "",
   ),
 ): void {
   const formElement = document.getElementById("contact-form");
   if (!(formElement instanceof HTMLFormElement)) return;
   const contactForm = formElement;
-
-  contactForm.classList.add("scroll-animation", "from-bottom");
 
   const formGroups = contactForm.querySelectorAll<HTMLElement>(".form-group");
   const errorElement = contactForm.querySelector<HTMLElement>("#form-error");
@@ -20,23 +18,39 @@ export function initializeContactForm(
   const originalSubmitLabel = submitButton?.textContent?.trim() ?? "";
   let isSubmitting = false;
 
-  function showError(message: string): void {
-    if (!errorElement) return;
-    errorElement.textContent = message;
-    errorElement.hidden = false;
+  function showError(message: string, invalidField?: HTMLElement | null): void {
+    if (errorElement) {
+      errorElement.textContent = message;
+      errorElement.hidden = false;
+    }
+    if (invalidField) {
+      invalidField.setAttribute("aria-invalid", "true");
+      invalidField.setAttribute("aria-describedby", "form-error");
+      invalidField.focus();
+    }
   }
 
   function clearError(): void {
-    if (!errorElement) return;
-    errorElement.textContent = "";
-    errorElement.hidden = true;
+    if (errorElement) {
+      errorElement.textContent = "";
+      errorElement.hidden = true;
+    }
+    contactForm
+      .querySelectorAll<HTMLElement>('[aria-invalid="true"]')
+      .forEach((field) => {
+        field.removeAttribute("aria-invalid");
+        field.removeAttribute("aria-describedby");
+      });
   }
 
-  contactForm.addEventListener("reset", clearError);
+  contactForm.addEventListener("reset", () => {
+    clearError();
+    formGroups.forEach((group) => {
+      group.querySelector<HTMLLabelElement>("label")?.classList.remove("active");
+    });
+  });
 
-  formGroups.forEach((group, index) => {
-    group.classList.add("scroll-animation", "from-left", `delay-${index + 1}`);
-
+  formGroups.forEach((group) => {
     const input = group.querySelector<HTMLInputElement | HTMLTextAreaElement>(
       "input, textarea",
     );
@@ -60,14 +74,6 @@ export function initializeContactForm(
         }
         input.classList.remove("active");
       });
-
-      if ("ontouchstart" in window || navigator.maxTouchPoints > 0) {
-        input.addEventListener("touchstart", () => {
-          setTimeout(() => {
-            label.classList.add("active");
-          }, 100);
-        });
-      }
     }
   });
 
@@ -120,7 +126,26 @@ export function initializeContactForm(
         validationMessages,
       );
     } catch (error) {
-      showError(error instanceof Error ? error.message : invalidFormFallback);
+      const errorMessage =
+        error instanceof Error ? error.message : invalidFormFallback;
+      let invalidField: HTMLElement | null = null;
+      if (
+        errorMessage === validationMessages.nameRequired &&
+        nameField instanceof HTMLInputElement
+      ) {
+        invalidField = nameField;
+      } else if (
+        errorMessage === validationMessages.emailInvalid &&
+        emailField instanceof HTMLInputElement
+      ) {
+        invalidField = emailField;
+      } else if (
+        errorMessage === validationMessages.messageRequired &&
+        messageField instanceof HTMLTextAreaElement
+      ) {
+        invalidField = messageField;
+      }
+      showError(errorMessage, invalidField);
       return;
     }
 
@@ -134,13 +159,9 @@ export function initializeContactForm(
     try {
       await gateway.send(contactMessage);
       contactForm.reset();
-      formGroups.forEach((group) => {
-        const label = group.querySelector<HTMLLabelElement>("label");
-        if (label) label.classList.remove("active");
-      });
       const modal = document.getElementById("modal-confirm");
       if (modal) {
-        modal.style.display = "flex";
+        modal.hidden = false;
         document.body.style.overflow = "hidden";
 
         const closeBtn = document.getElementById("modal-close");
@@ -159,8 +180,7 @@ export function initializeContactForm(
   });
 
   initializeCopyEmail();
-  initializeModalClose();
-  window.dispatchEvent(new Event("scroll"));
+  initializeModalClose(submitButton);
 }
 
 async function copyTextToClipboard(text: string): Promise<boolean> {
@@ -196,7 +216,7 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
     return false;
   } finally {
     document.body.removeChild(textarea);
-    previousFocus?.focus();
+    previousFocus?.focus({ preventScroll: true });
   }
 }
 
@@ -238,23 +258,53 @@ function initializeCopyEmail(): void {
   });
 }
 
-function initializeModalClose(): void {
+function initializeModalClose(restoreFocusTarget: HTMLElement | null): void {
   const modal = document.getElementById("modal-confirm");
   const closeBtn = document.getElementById("modal-close");
 
   if (!modal || !closeBtn) return;
 
   function closeModal(): void {
-    if (!modal) return;
-    modal.style.display = "none";
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
     document.body.style.overflow = "";
+    restoreFocusTarget?.focus();
   }
 
   closeBtn.addEventListener("click", closeModal);
 
   window.addEventListener("keydown", (e: KeyboardEvent) => {
-    if (modal.style.display === "flex" && e.key === "Escape") {
+    if (modal.hidden) return;
+
+    if (e.key === "Escape") {
       closeModal();
+      return;
+    }
+
+    if (e.key === "Tab") {
+      const focusable = modal.querySelectorAll<HTMLElement>(
+        'a[href], button:not(:disabled), input:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
+      );
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) {
+        e.preventDefault();
+        return;
+      }
+
+      if (
+        e.shiftKey &&
+        (document.activeElement === first || document.activeElement === modal)
+      ) {
+        e.preventDefault();
+        last.focus();
+      } else if (
+        !e.shiftKey &&
+        (document.activeElement === last || document.activeElement === modal)
+      ) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 

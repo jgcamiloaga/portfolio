@@ -12,6 +12,7 @@ export interface Props {
 
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const contactCopy = getDictionary(locale).contact;
+const formspreeUrl = import.meta.env.PUBLIC_FORMSPREE_URL?.trim() || undefined;
 ---
 
 <section id="contact" class="section fade-in-section" aria-labelledby="contact-title">
@@ -24,7 +25,8 @@ const contactCopy = getDictionary(locale).contact;
       class="contact-form scroll-animation from-bottom delay-1"
       aria-label={contactCopy.formAriaLabel}
       method="POST"
-      action={import.meta.env.PUBLIC_FORMSPREE_URL}
+      action={formspreeUrl}
+      novalidate
       data-error-name={contactCopy.errors.nameRequired}
       data-error-email={contactCopy.errors.emailInvalid}
       data-error-message={contactCopy.errors.messageRequired}
@@ -32,20 +34,20 @@ const contactCopy = getDictionary(locale).contact;
       data-error-send={contactCopy.errors.sendError}
       data-submitting-label={contactCopy.submittingLabel}
     >
-      <div class="form-group">
+      <div class="form-group scroll-animation from-left delay-1">
         <input type="text" id="name" name="name" required autocomplete="name" />
         <label for="name">{contactCopy.fields.name}</label>
       </div>
-      <div class="form-group">
+      <div class="form-group scroll-animation from-left delay-2">
         <input type="email" id="email" name="email" required autocomplete="email" />
         <label for="email">{contactCopy.fields.email}</label>
       </div>
-      <div class="form-group">
+      <div class="form-group scroll-animation from-left delay-3">
         <textarea id="message" name="message" required autocomplete="off"></textarea>
         <label for="message">{contactCopy.fields.message}</label>
       </div>
       <div class="form-honeypot" aria-hidden="true">
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="new-password" />
       </div>
       <p
         id="form-error"
@@ -87,10 +89,10 @@ const contactCopy = getDictionary(locale).contact;
     </div>
 
     <!-- Confirmation modal -->
-    <div id="modal-confirm" class="modal-confirm" aria-modal="true" role="dialog" aria-live="polite" aria-atomic="true" tabindex="-1" style="display:none;">
+    <div id="modal-confirm" class="modal-confirm" aria-modal="true" role="dialog" aria-labelledby="modal-confirm-title" tabindex="-1" hidden>
       <div class="modal-content">
         <button type="button" class="modal-close" id="modal-close" aria-label={contactCopy.modal.closeAria}>&times;</button>
-        <h3>{contactCopy.modal.heading}</h3>
+        <h3 id="modal-confirm-title">{contactCopy.modal.heading}</h3>
         <p>{contactCopy.modal.body}</p>
       </div>
     </div>
