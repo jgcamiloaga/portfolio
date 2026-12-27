@@ -10,7 +10,6 @@ export class AstroSkillRepository implements SkillRepository {
         id: entry.id,
         name: entry.data.name,
         icon: entry.data.icon,
-        level: entry.data.level,
         order: entry.data.order,
       }))
       .sort((a, b) => a.order - b.order);

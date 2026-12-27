@@ -7,5 +7,3 @@ repository: "https://github.com/ieeecsutpdev/Zoonika-f"
 tags: ["HTML", "CSS", "JavaScript"]
 order: 3
 ---
-
-Professional and responsive landing page for veterinary services. Zoonika presents services, schedules, and specialties clearly, and includes a review system that builds trust with new clients and strengthens online reputation.

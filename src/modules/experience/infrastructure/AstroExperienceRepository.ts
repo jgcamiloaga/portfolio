@@ -31,8 +31,6 @@ export class AstroExperienceRepository implements ExperienceRepository {
           description: translation?.description ?? entry.data.description,
           skills: entry.data.skills,
           order: entry.data.order,
-          body: entry.body,
-          renderedHtml: entry.rendered?.html,
         };
       })
       .sort((a, b) => b.order - a.order || a.period.compareDesc(b.period));

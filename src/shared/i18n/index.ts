@@ -1,5 +1,5 @@
-import es from "./es.json";
-import en from "./en.json";
+import es from "./es.json" with { type: "json" };
+import en from "./en.json" with { type: "json" };
 
 export type Locale = "es" | "en";
 export type Dictionary = typeof es;
@@ -9,7 +9,7 @@ export const DEFAULT_LOCALE: Locale = "es";
 const dictionaries: Record<Locale, Dictionary> = { es, en };
 
 export function getDictionary(locale: Locale = DEFAULT_LOCALE): Dictionary {
-  return dictionaries[locale];
+  return dictionaries[locale] ?? dictionaries[DEFAULT_LOCALE];
 }
 
 export function getIntlLocale(locale: Locale): string {

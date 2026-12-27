@@ -15,14 +15,12 @@ export class StaticEducationRepository implements EducationRepository {
         title: items.utp.title,
         school: items.utp.school,
         description: items.utp.description,
-        delay: "delay-1",
       },
       {
         year: "2024",
         title: items.alura.title,
         school: items.alura.school,
         description: items.alura.description,
-        delay: "delay-2",
       },
     ];
   }

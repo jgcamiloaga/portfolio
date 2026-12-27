@@ -7,5 +7,3 @@ repository: "https://github.com/LIUNKS/SistemaDeVentas"
 tags: ["Java", "JavaFX", "MySQL"]
 order: 4
 ---
-
-Robust desktop application designed specifically for hardware stores. It allows registering sales quickly, managing product inventory, generating revenue reports, and analyzing sales trends to support better business decisions.

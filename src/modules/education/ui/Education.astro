@@ -24,8 +24,8 @@ const education = educationRepository.findAll(locale);
       {educationCopy.title}
     </h2>
     <div class="education-grid">
-      {education.map((item) => (
-        <article class={`education-card scroll-animation from-left ${item.delay}`}>
+      {education.map((item, index) => (
+        <article class={`education-card scroll-animation from-left delay-${(index % 3) + 1}`}>
           <div class="education-year">{item.year}</div>
           <h3 class="education-title">{item.title}</h3>
           <p class="education-school">{item.school}</p>
@@ -35,9 +35,3 @@ const education = educationRepository.findAll(locale);
     </div>
   </div>
 </section>
-
-<script>
-  import { initializeEducationCards } from "./educationCards.ts";
-
-  initializeEducationCards();
-</script>

@@ -18,7 +18,6 @@ const skillsCollection = defineCollection({
   schema: ({ image }) => z.object({
     name: z.string(),
     icon: image(),
-    level: z.number().min(0).max(100),
     order: z.number(),
   }),
 });

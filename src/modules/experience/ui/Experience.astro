@@ -52,11 +52,6 @@ const experiences = await experienceRepository.findAll(locale);
                     </div>
                   </div>
                 )}
-                {exp.body && (
-                  <div class="experience-details">
-                    {exp.renderedHtml ? <div set:html={exp.renderedHtml} /> : <p>{exp.body}</p>}
-                  </div>
-                )}
               </div>
             </div>
           </div>

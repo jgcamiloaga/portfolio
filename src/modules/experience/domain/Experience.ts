@@ -9,8 +9,6 @@ export interface Experience {
   description: string;
   skills: string[];
   order: number;
-  body?: string;
-  renderedHtml?: string;
 }
 
 export interface ExperienceRepository {
