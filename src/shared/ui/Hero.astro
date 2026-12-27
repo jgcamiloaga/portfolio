@@ -28,7 +28,7 @@ const socialLinks: SocialLink[] = [
   },
   {
     href: "https://github.com/jgcamiloaga",
-    label: "Github",
+    label: "GitHub",
     ariaLabel: heroCopy.social.githubAria,
   },
   {
@@ -54,13 +54,13 @@ const socialLinks: SocialLink[] = [
     <p class="title scroll-animation from-bottom delay-2">
       {heroCopy.role}
     </p>
-    <div class="redes-links scroll-animation fade delay-3">
+    <div class="social-links scroll-animation fade delay-3">
       {socialLinks.map((link) => (
         <a
           href={link.href}
-          class="redes-link btn-link"
+          class="social-link btn-link"
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
           aria-label={link.ariaLabel}
           download={link.download}
         >

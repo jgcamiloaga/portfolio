@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import fotoPersonal from "../../assets/img/foto.webp";
+import profilePhoto from "../../assets/img/profile.webp";
 import "../styles/about.css";
 import {
   DEFAULT_LOCALE,
@@ -30,8 +30,8 @@ const aboutCopy = getDictionary(locale).about;
       <div class="about-image scroll-animation zoom-in delay-2">
         <div class="image-placeholder">
           <Image
-            class="contenido-imagen"
-            src={fotoPersonal}
+            class="profile-image"
+            src={profilePhoto}
             alt={aboutCopy.photoAlt}
             width={400}
             height={400}

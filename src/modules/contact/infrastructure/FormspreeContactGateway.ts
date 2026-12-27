@@ -19,7 +19,7 @@ export class FormspreeContactGateway implements ContactGateway {
 
   async send(message: ContactMessage): Promise<void> {
     if (!this.endpointUrl) {
-      throw new Error("El endpoint de contacto no está configurado.");
+      throw new Error("Contact endpoint is not configured.");
     }
 
     const response = await fetch(this.endpointUrl, {
@@ -34,7 +34,7 @@ export class FormspreeContactGateway implements ContactGateway {
       return;
     }
 
-    let errorMessage = "Error al enviar el formulario.";
+    let errorMessage = "Failed to submit the form.";
     try {
       const data = (await response.json()) as FormspreeErrorPayload;
       if (typeof data.error === "string" && data.error.trim() !== "") {

@@ -4,15 +4,15 @@ export class DateRange {
 
   constructor(startDate: Date, endDate?: Date) {
     if (Number.isNaN(startDate.getTime())) {
-      throw new Error('La fecha de inicio no es válida.');
+      throw new Error('Start date is invalid.');
     }
 
     if (endDate !== undefined) {
       if (Number.isNaN(endDate.getTime())) {
-        throw new Error('La fecha de fin no es válida.');
+        throw new Error('End date is invalid.');
       }
       if (endDate.getTime() < startDate.getTime()) {
-        throw new Error('La fecha de fin no puede ser anterior a la fecha de inicio.');
+        throw new Error('End date cannot be earlier than start date.');
       }
     }
 
@@ -24,7 +24,7 @@ export class DateRange {
     return this.endDate === undefined;
   }
 
-  format(locale = 'es-ES', presentLabel = 'Presente'): string {
+  format(locale = 'en-US', presentLabel = 'Present'): string {
     const formatOptions: Intl.DateTimeFormatOptions = {
       year: 'numeric',
       month: 'short',

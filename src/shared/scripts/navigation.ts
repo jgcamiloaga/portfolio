@@ -53,9 +53,9 @@ export function initializeNavigation(): void {
   body.appendChild(navOverlay);
 
   const openLabel =
-    menuToggle.dataset.openLabel ?? "Abrir menú de navegación";
+    menuToggle.dataset.openLabel ?? "Open navigation menu";
   const closeLabel =
-    menuToggle.dataset.closeLabel ?? "Cerrar menú de navegación";
+    menuToggle.dataset.closeLabel ?? "Close navigation menu";
 
   function toggleMenu(): void {
     if (!menuToggle || !navLinks) return;

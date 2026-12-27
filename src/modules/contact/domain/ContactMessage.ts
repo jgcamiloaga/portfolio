@@ -11,9 +11,9 @@ export interface ContactValidationMessages {
 }
 
 const DEFAULT_VALIDATION_MESSAGES: ContactValidationMessages = {
-  nameRequired: "Por favor, ingresa tu nombre.",
-  emailInvalid: "Por favor, ingresa un correo electrónico válido.",
-  messageRequired: "Por favor, ingresa un mensaje.",
+  nameRequired: "Please enter your name.",
+  emailInvalid: "Please enter a valid email address.",
+  messageRequired: "Please enter a message.",
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
