@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { getDictionary } from "../shared/i18n/index.ts";
+import { getDictionary, getLocalePath } from "../shared/i18n/index.ts";
 
 const esDict = getDictionary("es");
 const enDict = getDictionary("en");
@@ -8,18 +8,20 @@ const enDict = getDictionary("en");
 const copyByLocale = {
   es: {
     title: esDict.notFound.title,
+    description: esDict.notFound.message,
     heading: esDict.notFound.heading,
     message: esDict.notFound.message,
     backHome: esDict.notFound.backHome,
-    homeHref: "/",
+    homeHref: getLocalePath("es"),
     switcherAria: esDict.nav.languageSwitcherAria,
   },
   en: {
     title: enDict.notFound.title,
+    description: enDict.notFound.message,
     heading: enDict.notFound.heading,
     message: enDict.notFound.message,
     backHome: enDict.notFound.backHome,
-    homeHref: "/en/",
+    homeHref: getLocalePath("en"),
     switcherAria: enDict.nav.languageSwitcherAria,
   },
 };
@@ -68,7 +70,7 @@ const copyByLocale = {
       </p>
 
       <div class="not-found-actions">
-        <a id="not-found-home" href="/" class="not-found-button">
+        <a id="not-found-home" href={getLocalePath("es")} class="not-found-button">
           {esDict.notFound.backHome}
         </a>
       </div>
@@ -82,7 +84,8 @@ const copyByLocale = {
       const messageEl = document.getElementById("not-found-message");
       const homeEl = document.getElementById("not-found-home");
       const switcherEl = document.getElementById("not-found-lang-switcher");
-      const langButtons = document.querySelectorAll("[data-locale]");
+      const metaDescriptionEl = document.querySelector('meta[name="description"]');
+      const langButtons = switcherEl?.querySelectorAll("[data-locale]") ?? [];
 
       function detectInitialLocale() {
         const path = window.location.pathname;
@@ -104,6 +107,9 @@ const copyByLocale = {
         const copy = copyByLocale[locale] || copyByLocale.es;
         document.documentElement.lang = locale;
         document.title = copy.title;
+        if (metaDescriptionEl) {
+          metaDescriptionEl.setAttribute("content", copy.description);
+        }
         if (headingEl) headingEl.textContent = copy.heading;
         if (messageEl) messageEl.textContent = copy.message;
         if (homeEl) {

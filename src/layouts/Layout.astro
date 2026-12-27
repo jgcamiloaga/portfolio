@@ -106,20 +106,22 @@ const jsonLd = {
     <!-- PWA and mobile meta tags -->
     <meta name="theme-color" content="#ffffff" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Johann Camiloaga" />
     
     <!-- Primary portfolio metadata -->
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
-    <meta name="keywords" content={seo.keywords} />
     <meta name="author" content="Johann Camiloaga" />
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
-    <link rel="canonical" href={canonicalURL} />
-    <link rel="alternate" hreflang="es" href={esURL} />
-    <link rel="alternate" hreflang="en" href={enURL} />
-    <link rel="alternate" hreflang="x-default" href={esURL} />
+    {!noindex && (
+      <>
+        <link rel="canonical" href={canonicalURL} />
+        <link rel="alternate" hreflang="es" href={esURL} />
+        <link rel="alternate" hreflang="en" href={enURL} />
+        <link rel="alternate" hreflang="x-default" href={esURL} />
+      </>
+    )}
     <link rel="sitemap" href="/sitemap-index.xml" />
     
     <!-- Open Graph -->
@@ -127,7 +129,7 @@ const jsonLd = {
     <meta property="og:description" content={pageDescription} />
     <meta property="og:image" content={socialImageURL} />
     <meta property="og:image:alt" content={seo.socialImageAlt} />
-    <meta property="og:url" content={canonicalURL} />
+    {!noindex && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={seo.ogLocale} />
     <meta property="og:locale:alternate" content={seo.ogLocaleAlternate} />
@@ -141,22 +143,22 @@ const jsonLd = {
     <meta name="twitter:image:alt" content={seo.socialImageAlt} />
     
     <!-- Restore scroll position on language switch -->
-    <script is:inline>
-      try {
-        if (sessionStorage.getItem("portfolio_lang_scroll") !== null) {
-          document.documentElement.classList.add("lang-switch-restore");
-        }
-      } catch {}
-    </script>
+    {!noindex && (
+      <script is:inline>
+        try {
+          if (sessionStorage.getItem("portfolio_lang_scroll") !== null) {
+            document.documentElement.classList.add("lang-switch-restore");
+          }
+        } catch {}
+      </script>
+    )}
   </head>
   <body>
     <slot />
     
     <!-- Schema.org JSON-LD for portfolio -->
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {!noindex && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
   </body>
 </html>
-
-<script>
-  import "../shared/scripts/app.ts";
-</script>
