@@ -18,15 +18,26 @@ export function initializeScrollAnimations(): void {
   } else {
     const viewportHeight =
       window.innerHeight || document.documentElement.clientHeight;
+    const pendingDoneCleanups = new WeakMap<HTMLElement, () => void>();
+
+    const cancelPendingDone = (el: HTMLElement) => {
+      pendingDoneCleanups.get(el)?.();
+      pendingDoneCleanups.delete(el);
+    };
 
     const markRevealDone = (el: HTMLElement) => {
+      cancelPendingDone(el);
       let finished = false;
+      const cleanup = () => {
+        el.removeEventListener("transitionend", onEnd);
+        window.clearTimeout(fallbackTimer);
+        pendingDoneCleanups.delete(el);
+      };
       const done = () => {
         if (finished) return;
         finished = true;
+        cleanup();
         el.classList.add("reveal-done");
-        el.removeEventListener("transitionend", onEnd);
-        window.clearTimeout(fallbackTimer);
       };
       const onEnd = (e: TransitionEvent) => {
         if (
@@ -37,27 +48,46 @@ export function initializeScrollAnimations(): void {
         }
       };
       el.addEventListener("transitionend", onEnd);
-      const fallbackTimer = window.setTimeout(done, 1300);
+      const fallbackTimer = window.setTimeout(done, 2600);
+      pendingDoneCleanups.set(el, cleanup);
     };
 
-    const revealOnce = (
+    const observeReveal = (
       elements: NodeListOf<HTMLElement>,
       className: string,
       bottomFactor: number,
-      options: IntersectionObserverInit,
       trackDone = false,
     ) => {
-      const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const target = entry.target as HTMLElement;
-          target.classList.add(className);
-          if (trackDone) {
-            markRevealDone(target);
-          }
-          obs.unobserve(target);
-        });
-      }, options);
+      const enterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const target = entry.target as HTMLElement;
+            if (target.classList.contains(className)) return;
+            target.classList.add(className);
+            if (trackDone) {
+              markRevealDone(target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -10% 0px", threshold: 0 },
+      );
+
+      // Exit threshold (80px) exceeds --reveal-distance (50px) to prevent oscillation.
+      const exitObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) return;
+            const target = entry.target as HTMLElement;
+            if (trackDone) {
+              cancelPendingDone(target);
+              target.classList.remove("reveal-done");
+            }
+            target.classList.remove(className);
+          });
+        },
+        { rootMargin: "80px 0px 80px 0px", threshold: 0 },
+      );
 
       elements.forEach((el) => {
         const rect = el.getBoundingClientRect();
@@ -66,23 +96,14 @@ export function initializeScrollAnimations(): void {
           if (trackDone) {
             el.classList.add("reveal-done");
           }
-        } else {
-          observer.observe(el);
         }
+        enterObserver.observe(el);
+        exitObserver.observe(el);
       });
     };
 
-    revealOnce(fadeInSections, "visible", 1, { threshold: 0 });
-    revealOnce(
-      scrollAnimations,
-      "active",
-      0.92,
-      {
-        rootMargin: "0px 0px -8% 0px",
-        threshold: 0,
-      },
-      true,
-    );
+    observeReveal(fadeInSections, "visible", 0.9);
+    observeReveal(scrollAnimations, "active", 0.9, true);
   }
 
   const activeSections = new Set<HTMLElement>();
