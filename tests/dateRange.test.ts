@@ -30,7 +30,7 @@ describe('DateRange', () => {
     assert.equal(range.isCurrent(), false);
   });
 
-  it('defensively copies Date inputs', () => {
+  it('defensively copies Date inputs and getter outputs', () => {
     const start = new Date(2022, 0, 1);
     const end = new Date(2023, 0, 1);
     const originalStartTime = start.getTime();
@@ -39,6 +39,14 @@ describe('DateRange', () => {
     const range = new DateRange(start, end);
     start.setFullYear(1999);
     end.setFullYear(2099);
+
+    assert.equal(range.startDate.getTime(), originalStartTime);
+    assert.equal(range.endDate?.getTime(), originalEndTime);
+
+    const readStart = range.startDate;
+    const readEnd = range.endDate;
+    readStart.setFullYear(1999);
+    readEnd?.setFullYear(2099);
 
     assert.equal(range.startDate.getTime(), originalStartTime);
     assert.equal(range.endDate?.getTime(), originalEndTime);
@@ -65,35 +73,35 @@ describe('DateRange', () => {
     );
   });
 
-  it('formats with default English locale and Present label', () => {
-    const start = new Date(2024, 0, 15);
+  it('formats with default English locale and Present label in UTC', () => {
+    const start = new Date('2024-01-15T00:00:00.000Z');
     const ongoing = new DateRange(start);
-    const expectedStart = start.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-    });
 
-    assert.equal(ongoing.format(), `${expectedStart} - Present`);
+    assert.equal(ongoing.format(), 'Jan 2024 - Present');
 
-    const end = new Date(2024, 11, 15);
+    const end = new Date('2024-12-15T00:00:00.000Z');
     const completed = new DateRange(start, end);
-    const expectedEnd = end.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-    });
 
-    assert.equal(completed.format(), `${expectedStart} - ${expectedEnd}`);
+    assert.equal(completed.format(), 'Jan 2024 - Dec 2024');
   });
 
-  it('formats with custom locale and present label', () => {
-    const start = new Date(2024, 0, 15);
+  it('formats with custom locale and present label in UTC', () => {
+    const start = new Date('2024-01-15T00:00:00.000Z');
     const ongoing = new DateRange(start);
-    const expectedStart = start.toLocaleDateString('es-ES', {
-      year: 'numeric',
-      month: 'short',
-    });
 
-    assert.equal(ongoing.format('es-ES', 'Presente'), `${expectedStart} - Presente`);
+    assert.equal(ongoing.format('es-ES', 'Presente'), 'ene 2024 - Presente');
+  });
+
+  it('formats UTC midnight first-of-month ISO dates without timezone shift', () => {
+    const start = new Date('2025-08-01');
+    const ongoing = new DateRange(start);
+
+    assert.equal(ongoing.format('en-US', 'Present'), 'Aug 2025 - Present');
+    assert.equal(ongoing.format('es-ES', 'Presente'), 'ago 2025 - Presente');
+
+    const completed = new DateRange(start, new Date('2026-07-01'));
+    assert.equal(completed.format('en-US', 'Present'), 'Aug 2025 - Jul 2026');
+    assert.equal(completed.format('es-ES', 'Presente'), 'ago 2025 - jul 2026');
   });
 
   it('orders current ranges before past ranges in compareDesc', () => {
