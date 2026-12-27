@@ -22,12 +22,14 @@ export function initializeProjectCards(): void {
         frameId = 0;
         const rect = card.getBoundingClientRect();
         if (rect.width === 0 || rect.height === 0) return;
-        const percentX =
+        const rawX =
           (pointerX - rect.left - rect.width / 2) / (rect.width / 2);
-        const percentY =
+        const rawY =
           (pointerY - rect.top - rect.height / 2) / (rect.height / 2);
+        const percentX = Math.max(-1, Math.min(1, rawX));
+        const percentY = Math.max(-1, Math.min(1, rawY));
 
-        tiltContainer.style.transform = `perspective(1400px) rotateX(${percentY * -16}deg) rotateY(${percentX * 16}deg) scale3d(1.035, 1.035, 1.035)`;
+        tiltContainer.style.transform = `perspective(1400px) rotateX(${percentY * -6}deg) rotateY(${percentX * 6}deg) scale3d(1.02, 1.02, 1.02)`;
       };
 
       card.addEventListener("mousemove", (e: MouseEvent) => {

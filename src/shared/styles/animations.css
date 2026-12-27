@@ -11,16 +11,21 @@
 
 .scroll-animation {
   opacity: 0;
-  transition: all 0.8s var(--ease-smooth);
-  will-change: transform, opacity;
   backface-visibility: hidden;
   perspective: 1000px;
 }
 
+.scroll-animation:not(.reveal-done) {
+  transition: opacity var(--reveal-duration) var(--reveal-ease),
+    transform var(--reveal-duration) var(--reveal-ease);
+  will-change: transform, opacity;
+}
+
 .fade-in-section {
   opacity: 0;
-  transform: translateY(50px);
-  transition: all 1s var(--ease-smooth);
+  transform: translateY(var(--reveal-distance));
+  transition: opacity var(--reveal-section-duration) var(--reveal-ease),
+    transform var(--reveal-section-duration) var(--reveal-ease);
   will-change: transform, opacity;
 }
 
@@ -30,23 +35,23 @@
 }
 
 .scroll-animation.from-bottom {
-  transform: translateY(100px);
+  transform: translateY(var(--reveal-distance));
 }
 
 .scroll-animation.from-top {
-  transform: translateY(-100px);
+  transform: translateY(calc(var(--reveal-distance) * -1));
 }
 
 .scroll-animation.from-left {
-  transform: translateX(-100px);
+  transform: translateX(calc(var(--reveal-distance) * -1));
 }
 
 .scroll-animation.from-right {
-  transform: translateX(100px);
+  transform: translateX(var(--reveal-distance));
 }
 
 .scroll-animation.zoom-in {
-  transform: scale(0.5);
+  transform: scale(0.92);
 }
 
 .scroll-animation.fade {
@@ -59,28 +64,28 @@
   transform: translate(0) scale(1) rotate(0) rotateX(0) rotateY(0) !important;
 }
 
-.scroll-animation.delay-1 {
-  transition-delay: 0.1s;
+.scroll-animation:not(.reveal-done).delay-1 {
+  transition-delay: calc(var(--reveal-stagger) * 1);
 }
 
-.scroll-animation.delay-2 {
-  transition-delay: 0.2s;
+.scroll-animation:not(.reveal-done).delay-2 {
+  transition-delay: calc(var(--reveal-stagger) * 2);
 }
 
-.scroll-animation.delay-3 {
-  transition-delay: 0.3s;
+.scroll-animation:not(.reveal-done).delay-3 {
+  transition-delay: calc(var(--reveal-stagger) * 3);
 }
 
-.scroll-animation.delay-4 {
-  transition-delay: 0.4s;
+.scroll-animation:not(.reveal-done).delay-4 {
+  transition-delay: calc(var(--reveal-stagger) * 4);
 }
 
-.scroll-animation.delay-5 {
-  transition-delay: 0.5s;
+.scroll-animation:not(.reveal-done).delay-5 {
+  transition-delay: calc(var(--reveal-stagger) * 5);
 }
 
-.scroll-animation.delay-6 {
-  transition-delay: 0.6s;
+.scroll-animation:not(.reveal-done).delay-6 {
+  transition-delay: calc(var(--reveal-stagger) * 6);
 }
 
 .particles {

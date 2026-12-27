@@ -26,8 +26,9 @@
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1),
-    box-shadow 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+  transition: transform 0.25s var(--ease-smooth),
+    box-shadow 0.35s var(--ease-smooth),
+    border-color 0.35s var(--ease-smooth);
   border: var(--border-heavy);
   overflow: hidden;
   box-shadow: 12px 12px 0 rgba(0, 0, 0, 0.18);
@@ -38,7 +39,6 @@
 .project-card:hover .project-tilt-container {
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(0, 0, 0, 0.1);
   border-color: var(--color-ink-strong);
-  transition-property: box-shadow, border-color;
 }
 
 .project-tilt-container::before {

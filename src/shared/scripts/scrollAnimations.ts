@@ -11,23 +11,51 @@ export function initializeScrollAnimations(): void {
 
   if (reducedMotion) {
     fadeInSections.forEach((section) => section.classList.add("visible"));
-    scrollAnimations.forEach((element) => element.classList.add("active"));
+    scrollAnimations.forEach((element) =>
+      element.classList.add("active", "reveal-done"),
+    );
     sections.forEach((section) => section.classList.add("in-view"));
   } else {
     const viewportHeight =
       window.innerHeight || document.documentElement.clientHeight;
+
+    const markRevealDone = (el: HTMLElement) => {
+      let finished = false;
+      const done = () => {
+        if (finished) return;
+        finished = true;
+        el.classList.add("reveal-done");
+        el.removeEventListener("transitionend", onEnd);
+        window.clearTimeout(fallbackTimer);
+      };
+      const onEnd = (e: TransitionEvent) => {
+        if (
+          e.target === el &&
+          (e.propertyName === "transform" || e.propertyName === "opacity")
+        ) {
+          done();
+        }
+      };
+      el.addEventListener("transitionend", onEnd);
+      const fallbackTimer = window.setTimeout(done, 1300);
+    };
 
     const revealOnce = (
       elements: NodeListOf<HTMLElement>,
       className: string,
       bottomFactor: number,
       options: IntersectionObserverInit,
+      trackDone = false,
     ) => {
       const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add(className);
-          obs.unobserve(entry.target);
+          const target = entry.target as HTMLElement;
+          target.classList.add(className);
+          if (trackDone) {
+            markRevealDone(target);
+          }
+          obs.unobserve(target);
         });
       }, options);
 
@@ -35,6 +63,9 @@ export function initializeScrollAnimations(): void {
         const rect = el.getBoundingClientRect();
         if (rect.top < viewportHeight * bottomFactor && rect.bottom > 0) {
           el.classList.add(className);
+          if (trackDone) {
+            el.classList.add("reveal-done");
+          }
         } else {
           observer.observe(el);
         }
@@ -42,10 +73,16 @@ export function initializeScrollAnimations(): void {
     };
 
     revealOnce(fadeInSections, "visible", 1, { threshold: 0 });
-    revealOnce(scrollAnimations, "active", 0.92, {
-      rootMargin: "0px 0px -8% 0px",
-      threshold: 0,
-    });
+    revealOnce(
+      scrollAnimations,
+      "active",
+      0.92,
+      {
+        rootMargin: "0px 0px -8% 0px",
+        threshold: 0,
+      },
+      true,
+    );
   }
 
   const activeSections = new Set<HTMLElement>();
