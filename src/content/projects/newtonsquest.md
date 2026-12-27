@@ -1,10 +1,11 @@
 ---
 title: "NewtonsQuest"
-description: "Juego educativo interactivo dirigido a niños, donde se aprenden conceptos de física a través de retos y dinámicas lúdicas, utilizando el enfoque de Aprendizaje Basado en Juegos (ABJ)."
-image: "../../assets/img/projects/project_2.webp"
-alt: "NewtonsQuest – Juego educativo sobre física para niños"
+description: "Interactive educational game for kids to learn physics concepts through playful challenges and Game-Based Learning dynamics."
+image: "../../assets/img/projects/newtonsquest.webp"
+alt: "NewtonsQuest – Educational physics game for kids"
 repository: "https://github.com/LIUNKS/NewtonsQuest"
+tags: ["Java", "JavaFX", "CSS", "MySQL"]
 order: 2
 ---
 
-Plataforma educativa interactiva que convierte el aprendizaje de física en una aventura divertida. Los niños exploran conceptos de mecánica, energía y movimiento a través de desafíos y misiones que hacen el aprendizaje significativo y memorable.
+Interactive educational platform that turns learning physics into a fun adventure. Kids explore mechanics, energy, and motion concepts through challenges and missions that make learning meaningful and memorable.

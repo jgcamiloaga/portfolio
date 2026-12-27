@@ -30,6 +30,7 @@ export class AstroProjectRepository implements ProjectRepository {
           image: entry.data.image,
           alt: translation?.alt ?? entry.data.alt,
           repository: entry.data.repository,
+          tags: entry.data.tags,
           order: entry.data.order,
         };
       })

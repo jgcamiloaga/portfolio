@@ -1,10 +1,11 @@
 ---
 title: "Zoonika"
-description: "Página web responsiva para una veterinaria, donde los usuarios pueden conocer los servicios ofrecidos y dejar reseñas sobre su experiencia, mejorando la confianza de nuevos clientes."
-image: "../../assets/img/projects/project_3.webp"
-alt: "Zoonika – Landing page para veterinaria con comentarios de clientes"
+description: "Responsive veterinary clinic website where visitors can explore services and leave experience reviews to build trust with new clients."
+image: "../../assets/img/projects/zoonika.webp"
+alt: "Zoonika – Responsive veterinary landing page with customer reviews"
 repository: "https://github.com/ieeecsutpdev/Zoonika-f"
+tags: ["HTML", "CSS", "JavaScript"]
 order: 3
 ---
 
-Landing page profesional y responsiva para servicios veterinarios. Zoonika presenta de forma atractiva los servicios, horarios y especialidades, además de incluir un sistema de reseñas que genera confianza en nuevos clientes y mejora la reputación online.
+Professional and responsive landing page for veterinary services. Zoonika presents services, schedules, and specialties clearly, and includes a review system that builds trust with new clients and strengthens online reputation.

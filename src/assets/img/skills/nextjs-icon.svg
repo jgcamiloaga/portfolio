@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <clipPath id="nextjs-circle-clip">
+      <circle cx="24" cy="24" r="20" />
+    </clipPath>
+    <linearGradient id="nextjs-diag" x1="20" y1="16" x2="39" y2="41" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="nextjs-vert" x1="31.5" y1="15" x2="31.5" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <circle cx="24" cy="24" r="20" fill="#111111" />
+  <g clip-path="url(#nextjs-circle-clip)">
+    <path
+      d="M16 33V15H19.4L39.6 41.2L36.2 43.4L19.2 20.8V33H16Z"
+      fill="url(#nextjs-diag)"
+    />
+    <rect x="29.5" y="15" width="3.4" height="15" fill="url(#nextjs-vert)" />
+  </g>
+</svg>

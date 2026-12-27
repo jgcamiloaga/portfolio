@@ -8,6 +8,7 @@ const projectsCollection = defineCollection({
     image: image(),
     alt: z.string(),
     repository: z.string().url(),
+    tags: z.array(z.string()).default([]),
     order: z.number(),
   }),
 });

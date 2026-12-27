@@ -8,6 +8,7 @@ export interface Project {
   image: ImageMetadata;
   alt: string;
   repository: string;
+  tags: string[];
   order: number;
 }
 

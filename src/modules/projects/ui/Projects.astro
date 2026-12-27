@@ -58,12 +58,19 @@ const projects = await projectRepository.findAll(locale);
                 <div class="project-description">
                   {project.description}
                 </div>
+                {project.tags.length > 0 && (
+                  <ul class="project-tags">
+                    {project.tags.map((tag) => (
+                      <li class="project-tag">{tag}</li>
+                    ))}
+                  </ul>
+                )}
                 <div class="project-links">
                   <a
                     href={project.repository}
                     class="project-link"
                     target="_blank"
-                    rel="noopener"
+                    rel="noopener noreferrer"
                     aria-label={repoAria}
                   >
                     {projectsCopy.repositoryLabel}

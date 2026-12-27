@@ -1,10 +1,11 @@
 ---
 title: "FoodLy"
-description: "Sistema ERP para restaurantes de comida rápida que gestiona pedidos, inventario y reportes de ventas de forma integral."
-image: "../../assets/img/projects/project_1.webp"
-alt: "FoodLy – Sistema ERP para negocios de comida rápida"
+description: "Comprehensive ERP system for fast-food restaurants managing orders, inventory, and sales reports end to end."
+image: "../../assets/img/projects/foodly.webp"
+alt: "FoodLy – ERP system for fast-food businesses"
 repository: "https://github.com/LIUNKS/FoodLy"
+tags: ["React", "TypeScript", "Spring Boot", "MySQL", "Tailwind"]
 order: 1
 ---
 
-Sistema completo de gestión para restaurantes de comida rápida. FoodLy permite administrar pedidos en tiempo real, controlar el inventario de ingredientes y productos, y generar reportes detallados de ventas para optimizar la operación del negocio.
+Comprehensive management system for fast-food restaurants. FoodLy manages real-time orders, tracks ingredient and product inventory, and generates detailed sales reports to optimize business operations.

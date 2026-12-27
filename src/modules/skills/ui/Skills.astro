@@ -37,7 +37,7 @@ const skills = await skillRepository.findAll();
                 width={48}
                 height={48}
                 loading="lazy"
-                format="png"
+                format={skill.icon.format === 'svg' ? 'svg' : 'webp'}
               />
             </div>
             <div class="skill-name">{skill.name}</div>
