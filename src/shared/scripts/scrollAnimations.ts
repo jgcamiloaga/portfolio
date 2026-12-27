@@ -1,20 +1,21 @@
-interface ViewportState {
-  isVisible: boolean;
-  isCompletelyOutOfView: boolean;
-}
-
 export function initializeScrollAnimations(): void {
   const fadeInSections =
     document.querySelectorAll<HTMLElement>(".fade-in-section");
+  const scrollAnimations =
+    document.querySelectorAll<HTMLElement>(".scroll-animation");
+  const sections = document.querySelectorAll<HTMLElement>(".section");
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    fadeInSections.forEach((section) => section.classList.add("visible"));
+    scrollAnimations.forEach((element) => element.classList.add("active"));
+    sections.forEach((section) => section.classList.add("in-view"));
+    return;
+  }
 
   const fadeObserver = new IntersectionObserver(
     (entries: IntersectionObserverEntry[]) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-        } else {
-          entry.target.classList.remove("visible");
-        }
+        entry.target.classList.toggle("visible", entry.isIntersecting);
       });
     },
     { threshold: 0.05 },
@@ -24,57 +25,36 @@ export function initializeScrollAnimations(): void {
     fadeObserver.observe(section);
   });
 
-  handleScrollAnimations();
+  const scrollAnimationObserver = new IntersectionObserver(
+    (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("active", entry.isIntersecting);
+      });
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
+  );
 
-  window.addEventListener("scroll", () => {
-    handleScrollAnimations();
-  });
+  const viewportHeight =
+    window.innerHeight || document.documentElement.clientHeight;
 
-  window.addEventListener("resize", () => {
-    handleScrollAnimations();
-  });
-}
-
-function handleScrollAnimations(): void {
-  const scrollAnimations =
-    document.querySelectorAll<HTMLElement>(".scroll-animation");
-  const sections = document.querySelectorAll<HTMLElement>(".section");
-  const isAtBottom =
-    window.innerHeight + window.scrollY >=
-    document.documentElement.scrollHeight - 24;
-
-  function isInViewport(element: HTMLElement): ViewportState {
+  scrollAnimations.forEach((element) => {
     const rect = element.getBoundingClientRect();
-    const windowHeight =
-      window.innerHeight || document.documentElement.clientHeight;
-
-    const isVisible =
-      (rect.top <= windowHeight * 0.9 && rect.bottom >= windowHeight * 0.1) ||
-      (isAtBottom && rect.top <= windowHeight);
-    const isCompletelyOutOfView = rect.bottom <= 0 || rect.top >= windowHeight;
-
-    return { isVisible, isCompletelyOutOfView };
-  }
-
-  scrollAnimations.forEach((animation) => {
-    const { isVisible } = isInViewport(animation);
-
-    if (isVisible) {
-      animation.classList.add("active");
-    } else {
-      animation.classList.remove("active");
+    if (rect.top < viewportHeight * 0.92 && rect.bottom > 0) {
+      element.classList.add("active");
     }
+    scrollAnimationObserver.observe(element);
   });
+
+  const sectionObserver = new IntersectionObserver(
+    (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("in-view", entry.isIntersecting);
+      });
+    },
+    { threshold: 0.2 },
+  );
 
   sections.forEach((section) => {
-    const rect = section.getBoundingClientRect();
-    const windowHeight =
-      window.innerHeight || document.documentElement.clientHeight;
-
-    if (rect.top <= windowHeight * 0.5 && rect.bottom >= windowHeight * 0.5) {
-      section.classList.add("in-view");
-    } else {
-      section.classList.remove("in-view");
-    }
+    sectionObserver.observe(section);
   });
 }

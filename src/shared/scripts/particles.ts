@@ -1,13 +1,18 @@
 export function createParticles(): void {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
   const sections = document.querySelectorAll<HTMLElement>(".section");
 
   sections.forEach((section) => {
     if (!section.querySelector(".particles")) {
       const particles: HTMLDivElement = document.createElement("div");
       particles.className = "particles";
+      particles.setAttribute("aria-hidden", "true");
       section.appendChild(particles);
 
-      for (let i = 0; i < 15; i++) {
+      for (let i = 0; i < 8; i++) {
         const particle: HTMLSpanElement = document.createElement("span");
         particle.className = "particle";
 

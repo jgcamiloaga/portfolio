@@ -2,7 +2,30 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  cursor: default;
+}
+
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 2000;
+  background: var(--color-ink);
+  color: var(--color-ink-inverse);
+  border: var(--border-base);
+  padding: 0.75rem 1.25rem;
+  font-weight: bold;
+  text-decoration: none;
+  font-family: var(--font-mono);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 1rem;
 }
 
 body {
@@ -21,7 +44,6 @@ body {
   position: relative;
   overflow: hidden;
   transition: all var(--transition-base);
-  cursor: default;
 }
 
 .section::before {
@@ -36,10 +58,6 @@ body {
   transition: opacity var(--transition-base);
   pointer-events: none;
   z-index: var(--z-overlay);
-}
-
-.section:hover {
-  transform: translateY(-1px);
 }
 
 .section:hover::before {
@@ -125,10 +143,6 @@ body {
   .section {
     padding: var(--section-padding-mobile);
     min-height: auto;
-  }
-
-  .section:hover {
-    transform: none;
   }
 
   .container {

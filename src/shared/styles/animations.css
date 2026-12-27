@@ -194,6 +194,7 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
+  pointer-events: none;
   z-index: var(--z-overlay);
 }
 
@@ -205,6 +206,10 @@
   height: 8px;
   animation: float 15s infinite ease-in-out;
   opacity: 0.2;
+}
+
+.section:not(.in-view) .particle {
+  animation-play-state: paused;
 }
 
 @keyframes float {
@@ -333,4 +338,22 @@
 html.lang-switch-restore .fade-in-section,
 html.lang-switch-restore .scroll-animation {
   transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch,
+  .particle {
+    animation: none !important;
+  }
+
+  .particles {
+    display: none;
+  }
+
+  .fade-in-section,
+  .scroll-animation {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

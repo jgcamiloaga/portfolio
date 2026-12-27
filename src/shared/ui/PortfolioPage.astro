@@ -20,9 +20,10 @@ const t = getDictionary(locale);
 ---
 
 <Layout locale={locale}>
+  <a class="skip-link" href="#main-content">{t.common.skipToContent}</a>
   <Navigation locale={locale} />
 
-  <main>
+  <main id="main-content">
     <Hero locale={locale} />
     <About locale={locale} />
     <Experience locale={locale} />
