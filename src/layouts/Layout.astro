@@ -10,9 +10,15 @@ export interface Props {
   locale?: Locale;
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const { locale = DEFAULT_LOCALE, title, description } = Astro.props;
+const {
+  locale = DEFAULT_LOCALE,
+  title,
+  description,
+  noindex = false,
+} = Astro.props;
 const seo = getDictionary(locale).seo;
 const pageTitle = title ?? seo.title;
 const pageDescription = description ?? seo.description;
@@ -91,25 +97,25 @@ const jsonLd = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <!-- Favicons optimizados para portafolio -->
-    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-    <link rel="icon" href="/favicon.ico" sizes="16x16" type="image/x-icon" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" type="image/x-icon" />
-    <link rel="apple-touch-icon" href="/favicon.ico" />
+    <!-- Favicons & Web App Manifest -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     
-    <!-- Meta para PWA y móviles -->
+    <!-- PWA and mobile meta tags -->
     <meta name="theme-color" content="#ffffff" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Johann Camiloaga" />
     
-    <!-- Metadatos principales para portafolio -->
+    <!-- Primary portfolio metadata -->
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <meta name="keywords" content={seo.keywords} />
     <meta name="author" content="Johann Camiloaga" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
     <link rel="canonical" href={canonicalURL} />
     <link rel="alternate" hreflang="es" href={esURL} />
     <link rel="alternate" hreflang="en" href={enURL} />
@@ -134,7 +140,7 @@ const jsonLd = {
     <meta name="twitter:image" content={socialImageURL} />
     <meta name="twitter:image:alt" content={seo.socialImageAlt} />
     
-    <!-- Precargas optimizadas -->
+    <!-- Restore scroll position on language switch -->
     <script is:inline>
       try {
         if (sessionStorage.getItem("portfolio_lang_scroll") !== null) {
@@ -146,7 +152,7 @@ const jsonLd = {
   <body>
     <slot />
     
-    <!-- Schema.org JSON-LD optimizado para portafolio -->
+    <!-- Schema.org JSON-LD for portfolio -->
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </body>
 </html>

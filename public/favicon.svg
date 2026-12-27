@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="JC monogram">
+  <rect width="512" height="512" fill="#111111" />
+  <path fill="#ffffff" d="M176 88h56v336H56V296h56v72h64V88Z" />
+  <path fill="#ffffff" d="M280 88h176v56H336v224h120v56H280V88Z" />
+</svg>
