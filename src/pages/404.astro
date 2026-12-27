@@ -2,43 +2,141 @@
 import Layout from "../layouts/Layout.astro";
 import { getDictionary } from "../shared/i18n/index.ts";
 
-const esNotFound = getDictionary("es").notFound;
-const enNotFound = getDictionary("en").notFound;
+const esDict = getDictionary("es");
+const enDict = getDictionary("en");
+
+const copyByLocale = {
+  es: {
+    title: esDict.notFound.title,
+    heading: esDict.notFound.heading,
+    message: esDict.notFound.message,
+    backHome: esDict.notFound.backHome,
+    homeHref: "/",
+    switcherAria: esDict.nav.languageSwitcherAria,
+  },
+  en: {
+    title: enDict.notFound.title,
+    heading: enDict.notFound.heading,
+    message: enDict.notFound.message,
+    backHome: enDict.notFound.backHome,
+    homeHref: "/en/",
+    switcherAria: enDict.nav.languageSwitcherAria,
+  },
+};
 ---
 
 <Layout
   locale="es"
-  title={esNotFound.title}
-  description={esNotFound.message}
+  title={esDict.notFound.title}
+  description={esDict.notFound.message}
   noindex={true}
 >
   <main class="not-found">
     <section class="not-found-card" aria-labelledby="not-found-heading">
-      <p class="not-found-code" aria-hidden="true">404</p>
-      <h1 id="not-found-heading" class="not-found-heading">
-        {esNotFound.heading}
-      </h1>
-      <p class="not-found-message">{esNotFound.message}</p>
-
-      <div class="not-found-en" lang="en">
-        <p class="not-found-en-heading">{enNotFound.heading}</p>
-        <p class="not-found-en-message">{enNotFound.message}</p>
+      <div class="not-found-toolbar">
+        <div
+          id="not-found-lang-switcher"
+          class="not-found-lang-switcher"
+          role="group"
+          aria-label={esDict.nav.languageSwitcherAria}
+        >
+          <button
+            type="button"
+            class="not-found-lang-btn active"
+            data-locale="es"
+            aria-pressed="true"
+          >
+            ES
+          </button>
+          <button
+            type="button"
+            class="not-found-lang-btn"
+            data-locale="en"
+            aria-pressed="false"
+          >
+            EN
+          </button>
+        </div>
       </div>
 
+      <p class="not-found-code" aria-hidden="true">404</p>
+      <h1 id="not-found-heading" class="not-found-heading">
+        {esDict.notFound.heading}
+      </h1>
+      <p id="not-found-message" class="not-found-message">
+        {esDict.notFound.message}
+      </p>
+
       <div class="not-found-actions">
-        <a href="/" class="not-found-button not-found-button-primary">
-          {esNotFound.backHome}
-        </a>
-        <a
-          href="/en/"
-          class="not-found-button not-found-button-secondary"
-          lang="en"
-        >
-          {enNotFound.backHome}
+        <a id="not-found-home" href="/" class="not-found-button">
+          {esDict.notFound.backHome}
         </a>
       </div>
     </section>
   </main>
+
+  <script is:inline define:vars={{ copyByLocale }}>
+    (function () {
+      const STORAGE_KEY = "portfolio_preferred_locale";
+      const headingEl = document.getElementById("not-found-heading");
+      const messageEl = document.getElementById("not-found-message");
+      const homeEl = document.getElementById("not-found-home");
+      const switcherEl = document.getElementById("not-found-lang-switcher");
+      const langButtons = document.querySelectorAll("[data-locale]");
+
+      function detectInitialLocale() {
+        const path = window.location.pathname;
+        if (path === "/en" || path.startsWith("/en/")) {
+          return "en";
+        }
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === "es" || saved === "en") {
+            return saved;
+          }
+        } catch {}
+        return (navigator.language || "").toLowerCase().startsWith("es")
+          ? "es"
+          : "en";
+      }
+
+      function applyLocale(locale, persist) {
+        const copy = copyByLocale[locale] || copyByLocale.es;
+        document.documentElement.lang = locale;
+        document.title = copy.title;
+        if (headingEl) headingEl.textContent = copy.heading;
+        if (messageEl) messageEl.textContent = copy.message;
+        if (homeEl) {
+          homeEl.textContent = copy.backHome;
+          homeEl.setAttribute("href", copy.homeHref);
+        }
+        if (switcherEl) {
+          switcherEl.setAttribute("aria-label", copy.switcherAria);
+        }
+        langButtons.forEach((btn) => {
+          const isActive = btn.getAttribute("data-locale") === locale;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-pressed", String(isActive));
+        });
+        if (persist) {
+          try {
+            localStorage.setItem(STORAGE_KEY, locale);
+          } catch {}
+        }
+      }
+
+      applyLocale(detectInitialLocale(), false);
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = btn.getAttribute("data-locale");
+          if (next === "es" || next === "en") {
+            applyLocale(next, true);
+          }
+        });
+      });
+    })();
+  </script>
 </Layout>
 
 <style>
@@ -55,12 +153,57 @@ const enNotFound = getDictionary("en").notFound;
   .not-found-card {
     width: 100%;
     max-width: 560px;
-    padding: 3rem 2.5rem;
+    padding: 2rem 2.5rem 3rem;
     background-color: var(--color-surface);
     color: var(--color-ink);
     border: var(--border-thick);
     box-shadow: var(--shadow-card);
     text-align: center;
+  }
+
+  .not-found-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1.5rem;
+  }
+
+  .not-found-lang-switcher {
+    display: inline-flex;
+    border: var(--border-base);
+    background-color: var(--color-surface);
+  }
+
+  .not-found-lang-btn {
+    appearance: none;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    border: none;
+    padding: 0.4rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .not-found-lang-btn + .not-found-lang-btn {
+    border-left: var(--border-base);
+  }
+
+  .not-found-lang-btn.active {
+    background-color: var(--color-ink);
+    color: var(--color-ink-inverse);
+  }
+
+  .not-found-lang-btn:not(.active):hover {
+    background-color: var(--color-surface-subtle);
+  }
+
+  .not-found-lang-btn:focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+    z-index: 1;
   }
 
   .not-found-code {
@@ -83,59 +226,28 @@ const enNotFound = getDictionary("en").notFound;
     font-size: 1rem;
     line-height: 1.6;
     color: var(--color-ink-secondary);
-    margin: 0 0 1.5rem;
-  }
-
-  .not-found-en {
-    border-top: var(--border-thin);
-    padding-top: 1.25rem;
-    margin-bottom: 2rem;
-    color: var(--color-ink-muted);
-  }
-
-  .not-found-en-heading {
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin: 0 0 0.25rem;
-  }
-
-  .not-found-en-message {
-    font-size: 0.875rem;
-    line-height: 1.5;
-    margin: 0;
+    margin: 0 0 2.25rem;
   }
 
   .not-found-actions {
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
-    gap: 1rem;
   }
 
   .not-found-button {
     display: inline-block;
-    padding: 0.85rem 1.5rem;
+    padding: 0.85rem 1.75rem;
     font-family: var(--font-mono);
     font-size: 0.95rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     text-decoration: none;
-    border: var(--border-base);
-    box-shadow: var(--shadow-sm);
-    transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
-  }
-
-  .not-found-button-primary {
     background-color: var(--color-ink);
     color: var(--color-ink-inverse);
-  }
-
-  .not-found-button-secondary {
-    background-color: var(--color-surface);
-    color: var(--color-ink);
+    border: var(--border-base);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
   }
 
   .not-found-button:hover,
@@ -151,12 +263,12 @@ const enNotFound = getDictionary("en").notFound;
 
   @media (max-width: 480px) {
     .not-found-card {
-      padding: 2.25rem 1.5rem;
+      padding: 1.5rem 1.5rem 2.25rem;
       box-shadow: var(--shadow-soft-lg);
     }
 
-    .not-found-actions {
-      flex-direction: column;
+    .not-found-toolbar {
+      margin-bottom: 1rem;
     }
 
     .not-found-button {

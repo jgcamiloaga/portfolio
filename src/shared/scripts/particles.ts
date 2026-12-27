@@ -5,6 +5,10 @@ export function createParticles(): void {
 
   const sections = document.querySelectorAll<HTMLElement>(".section");
 
+  const particleCount = window.matchMedia("(max-width: 768px)").matches
+    ? 10
+    : 16;
+
   sections.forEach((section) => {
     if (!section.querySelector(".particles")) {
       const particles: HTMLDivElement = document.createElement("div");
@@ -12,7 +16,7 @@ export function createParticles(): void {
       particles.setAttribute("aria-hidden", "true");
       section.appendChild(particles);
 
-      for (let i = 0; i < 8; i++) {
+      for (let i = 0; i < particleCount; i++) {
         const particle: HTMLSpanElement = document.createElement("span");
         particle.className = "particle";
 
