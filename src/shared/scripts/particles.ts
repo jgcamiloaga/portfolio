@@ -14,7 +14,6 @@ export function createParticles(): void {
       const particles: HTMLDivElement = document.createElement("div");
       particles.className = "particles";
       particles.setAttribute("aria-hidden", "true");
-      section.appendChild(particles);
 
       for (let i = 0; i < particleCount; i++) {
         const particle: HTMLSpanElement = document.createElement("span");
@@ -37,6 +36,8 @@ export function createParticles(): void {
 
         particles.appendChild(particle);
       }
+
+      section.appendChild(particles);
     }
   });
 }

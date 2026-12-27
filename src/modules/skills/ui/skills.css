@@ -12,7 +12,6 @@
   border: var(--border-base);
   box-shadow: var(--shadow-md);
   transition: all var(--transition-base);
-  cursor: pointer;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -70,26 +69,24 @@
   border-top: var(--border-thin);
 }
 
-.skill-card:hover,
-.touch-device .skill-card.touch-active {
-  transform: translate(-5px, -5px);
-  box-shadow: var(--shadow-lg);
-}
+@media (hover: hover) {
+  .skill-card:hover {
+    transform: translate(-5px, -5px);
+    box-shadow: var(--shadow-lg);
+  }
 
-.skill-card:hover .skill-logo,
-.touch-device .skill-card.touch-active .skill-logo {
-  transform: translateY(-10px);
-}
+  .skill-card:hover .skill-logo {
+    transform: translateY(-10px);
+  }
 
-.skill-card:hover .skill-logo img,
-.touch-device .skill-card.touch-active .skill-logo img {
-  filter: grayscale(0%);
-}
+  .skill-card:hover .skill-logo img {
+    filter: grayscale(0%);
+  }
 
-.skill-card:hover .skill-name,
-.touch-device .skill-card.touch-active .skill-name {
-  transform: translateY(0);
-  background-color: rgba(0, 0, 0, 0.05);
+  .skill-card:hover .skill-name {
+    transform: translateY(0);
+    background-color: rgba(0, 0, 0, 0.05);
+  }
 }
 
 @media (max-width: 1200px) {
@@ -143,10 +140,11 @@
     font-size: 0.78rem;
   }
 
-  .skill-card:hover,
-  .touch-device .skill-card.touch-active {
-    transform: translate(-3px, -3px);
-    box-shadow: var(--shadow-md);
+  @media (hover: hover) {
+    .skill-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: var(--shadow-md);
+    }
   }
 }
 
@@ -185,9 +183,10 @@
     padding: 4px 2px;
   }
 
-  .skill-card:hover,
-  .touch-device .skill-card.touch-active {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--color-ink);
+  @media (hover: hover) {
+    .skill-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--color-ink);
+    }
   }
 }

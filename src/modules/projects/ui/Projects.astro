@@ -50,7 +50,7 @@ const projects = await projectRepository.findAll(locale);
               </div>
               <div class="project-color-overlay"></div>
               <div class="project-pattern"></div>
-              <div class="project-number">{String(index + 1).padStart(2, '0')}</div>
+              <div class="project-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</div>
               <div class="project-content">
                 <div class="project-title-container">
                   <h3 class="project-title">{project.title}</h3>

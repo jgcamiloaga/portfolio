@@ -11,7 +11,6 @@
   border: var(--border-thick);
   padding: 2.5rem;
   background-color: var(--color-surface);
-  transform: rotate(0deg);
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -51,7 +50,6 @@
   align-items: center;
   justify-content: center;
   font-weight: bold;
-  transform: rotate(0deg);
   border: var(--border-thick);
   position: relative;
   overflow: hidden;
@@ -73,7 +71,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: rotate(0deg);
   transition: all var(--transition-slow);
 }
 

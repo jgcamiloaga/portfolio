@@ -33,7 +33,7 @@ const navItems: NavItem[] = [
   <nav class="nav" aria-label={navCopy.ariaLabel}>
     <div class="nav-content">
       <div class="nav-header">
-        <span class="logo">{navCopy.logoTop}<br />{navCopy.logoBottom}</span>
+        <a href="#start" class="logo" aria-label="Johann Camiloaga">{navCopy.logoTop}<br />{navCopy.logoBottom}</a>
       </div>
       <div class="nav-links" id="nav-links">
         {navItems.map((item) => (
@@ -64,6 +64,7 @@ const navItems: NavItem[] = [
           </a>
         </div>
         <button
+          type="button"
           class="menu-toggle"
           aria-label={navCopy.openMenuAria}
           aria-expanded="false"

@@ -13,7 +13,7 @@
   position: fixed;
   top: -100%;
   left: 1rem;
-  z-index: 2000;
+  z-index: var(--z-skip-link);
   background: var(--color-ink);
   color: var(--color-ink-inverse);
   border: var(--border-base);
@@ -26,6 +26,11 @@
 .skip-link:focus,
 .skip-link:focus-visible {
   top: 1rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height-desktop);
 }
 
 body {
@@ -46,26 +51,10 @@ body {
   transition: all var(--transition-base);
 }
 
-.section::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.01);
-  opacity: 0;
-  transition: opacity var(--transition-base);
-  pointer-events: none;
-  z-index: var(--z-overlay);
-}
-
-.section:hover::before {
-  opacity: 0.02;
-}
-
-.touch-device .section {
-  touch-action: pan-y;
+@media (hover: none) {
+  .section {
+    touch-action: pan-y;
+  }
 }
 
 .container {
@@ -106,16 +95,23 @@ body {
   border: none;
   font-size: 24px;
   cursor: pointer;
+  visibility: hidden;
+  pointer-events: none;
   opacity: 0;
   transform: scale(0.5);
   transition: all var(--transition-base);
-  z-index: var(--z-nav);
-  display: none;
+  z-index: var(--z-scroll-top);
 }
 
 .scroll-top-button.active {
+  visibility: visible;
+  pointer-events: auto;
   opacity: 1;
   transform: scale(1);
+}
+
+.scroll-top-button:active {
+  transform: scale(0.9);
 }
 
 .scroll-top-button:hover {
@@ -136,6 +132,10 @@ body {
 }
 
 @media (max-width: 768px) {
+  html {
+    scroll-padding-top: var(--nav-height-mobile);
+  }
+
   body {
     padding-top: var(--nav-height-mobile);
   }

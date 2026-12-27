@@ -24,11 +24,6 @@
   z-index: var(--z-bg);
 }
 
-.footer .container {
-  position: relative;
-  z-index: var(--z-overlay);
-}
-
 .footer-link {
   text-decoration: none;
   color: var(--color-ink);

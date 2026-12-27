@@ -3,10 +3,7 @@
   --color-bg: #ffffff;
   --color-surface: #ffffff;
   --color-surface-muted: #f9f9f9;
-  --color-surface-alt: #fafafa;
   --color-surface-subtle: #f5f5f5;
-  --color-surface-hover: #f0f0f0;
-  --color-surface-active: #e8e8e8;
 
   --color-ink: #000000;
   --color-ink-strong: #111111;
@@ -45,7 +42,8 @@
 
   /* Layout & Spacing */
   --container-max-width: 1200px;
-  --nav-height-mobile: 64px;
+  --nav-height-desktop: 84px;
+  --nav-height-mobile: 72px;
   --section-padding-desktop: 6rem 2rem;
   --section-padding-tablet: 5rem 2rem;
   --section-padding-mobile: 3.5rem 1.25rem;
@@ -56,9 +54,11 @@
   --z-overlay: 1;
   --z-content: 2;
   --z-accent: 3;
+  --z-scroll-top: 900;
   --z-nav-overlay: 999;
   --z-nav: 1000;
   --z-nav-toggle: 1001;
+  --z-skip-link: 2000;
   --z-modal: 9999;
 
   /* Motion */

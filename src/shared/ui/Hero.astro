@@ -40,15 +40,12 @@ const socialLinks: SocialLink[] = [
 ];
 ---
 
-<section id="start" class="section fade-in-section">
+<section id="start" class="section fade-in-section" aria-labelledby="hero-name">
   <div class="container">
-    <p
-      class="glitch scroll-animation from-top"
-      data-text={heroCopy.greetingDataText}
-    >
+    <p class="glitch scroll-animation from-top">
       {heroCopy.greeting}
     </p>
-    <h1 class="name scroll-animation zoom-in delay-1">
+    <h1 id="hero-name" class="name scroll-animation zoom-in delay-1">
       Johann Camiloaga
     </h1>
     <p class="title scroll-animation from-bottom delay-2">
@@ -58,7 +55,7 @@ const socialLinks: SocialLink[] = [
       {socialLinks.map((link) => (
         <a
           href={link.href}
-          class="social-link btn-link"
+          class="social-link"
           target="_blank"
           rel="noopener noreferrer"
           aria-label={link.ariaLabel}

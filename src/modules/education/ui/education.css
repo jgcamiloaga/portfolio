@@ -36,13 +36,13 @@
 }
 
 .education-card:hover,
-.education-card.active-touch {
+.education-card:focus-within {
   transform: translateY(-15px) scale(1.02);
   box-shadow: 15px 15px 0 rgba(0, 0, 0, 0.2);
 }
 
 .education-card:hover::before,
-.education-card.active-touch::before {
+.education-card:focus-within::before {
   transform: translateY(0) rotate(10deg) scale(2);
 }
 
@@ -76,7 +76,7 @@
 }
 
 .education-card:hover .education-year::before,
-.education-card.active-touch .education-year::before {
+.education-card:focus-within .education-year::before {
   transform: translateX(200%);
 }
 
@@ -100,12 +100,12 @@
 }
 
 .education-card:hover .education-title,
-.education-card.active-touch .education-title {
+.education-card:focus-within .education-title {
   transform: translateX(5px);
 }
 
 .education-card:hover .education-title::after,
-.education-card.active-touch .education-title::after {
+.education-card:focus-within .education-title::after {
   width: 100%;
 }
 
@@ -117,7 +117,7 @@
 }
 
 .education-card:hover .education-school,
-.education-card.active-touch .education-school {
+.education-card:focus-within .education-school {
   transform: translateX(-5px);
   color: var(--color-ink-secondary);
 }
@@ -131,23 +131,9 @@
 }
 
 .education-card:hover .education-description,
-.education-card.active-touch .education-description {
+.education-card:focus-within .education-description {
   transform: translateY(-3px);
   opacity: 1;
-}
-
-.touch-device .education-card {
-  cursor: pointer;
-}
-
-.touch-device .education-card:active {
-  transform: scale(0.98);
-  transition: transform var(--transition-fast);
-}
-
-.touch-device .education-card.active-touch {
-  border-color: var(--color-border);
-  background-color: var(--color-surface-alt);
 }
 
 @media (max-width: 1200px) {
@@ -203,7 +189,7 @@
   }
 
   .education-card:hover,
-  .education-card.active-touch {
+  .education-card:focus-within {
     transform: translateY(-10px) scale(1.01);
     box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.15);
   }
@@ -242,7 +228,7 @@
   }
 
   .education-card:hover,
-  .education-card.active-touch {
+  .education-card:focus-within {
     transform: translateY(-5px);
     box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.1);
   }

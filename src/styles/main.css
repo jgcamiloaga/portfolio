@@ -1,12 +1,3 @@
 @import "../shared/styles/tokens.css";
 @import "../shared/styles/base.css";
 @import "../shared/styles/animations.css";
-@import "../shared/styles/navigation.css";
-@import "../shared/styles/hero.css";
-@import "../shared/styles/about.css";
-@import "../modules/experience/ui/experience.css";
-@import "../modules/projects/ui/projects.css";
-@import "../modules/education/ui/education.css";
-@import "../modules/skills/ui/skills.css";
-@import "../modules/contact/ui/contact.css";
-@import "../shared/styles/footer.css";

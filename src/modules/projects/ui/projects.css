@@ -10,12 +10,10 @@
   height: 400px;
   width: 100%;
   overflow: visible;
-  cursor: pointer;
   perspective: 1400px;
   margin-bottom: 30px;
   transition: box-shadow 0.3s cubic-bezier(0.23, 1, 0.32, 1),
     transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
-  will-change: transform, box-shadow;
 }
 
 .project-card:active {
@@ -34,7 +32,6 @@
   overflow: hidden;
   box-shadow: 12px 12px 0 rgba(0, 0, 0, 0.18);
   transform: perspective(1400px) rotateX(0) rotateY(0) scale3d(1, 1, 1);
-  will-change: transform, box-shadow;
   background-color: var(--color-surface);
 }
 
@@ -42,11 +39,6 @@
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(0, 0, 0, 0.1);
   border-color: var(--color-ink-strong);
   transition-property: box-shadow, border-color;
-}
-
-.project-card.touch-active .project-tilt-container {
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
-  border-color: #222;
 }
 
 .project-tilt-container::before {
@@ -120,12 +112,13 @@
   transition: opacity var(--transition-slow), background var(--transition-slow);
 }
 
-.project-card:hover .project-color-overlay {
-  opacity: 0.75;
+.project-card:hover .project-color-overlay,
+.project-card:focus-within .project-color-overlay {
+  opacity: 0.9;
   background: linear-gradient(
     135deg,
-    rgba(0, 0, 0, 0.8) 0%,
-    rgba(0, 0, 0, 0.3) 100%
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.62) 100%
   );
 }
 
@@ -145,8 +138,7 @@
   opacity: 0;
 }
 
-.project-card:hover .project-number,
-.project-card.touch-active .project-number {
+.project-card:hover .project-number {
   color: rgba(255, 255, 255, 0.07);
   transform: translateZ(40px) translateX(-10px) translateY(-10px);
   opacity: 1;
@@ -216,11 +208,6 @@
   width: 80px;
 }
 
-.project-card:hover .project-title-container {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 .project-title {
   font-size: 1.8rem;
   font-weight: bold;
@@ -235,23 +222,7 @@
 }
 
 .project-card:hover .project-title,
-.project-card.touch-active .project-title,
 .project-card:focus-within .project-title {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.project-subtitle {
-  font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.8);
-  margin-bottom: 0.8rem;
-  transform: translateY(20px);
-  opacity: 0;
-  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1) 0.05s;
-  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
-}
-
-.project-card:hover .project-subtitle {
   transform: translateY(0);
   opacity: 1;
 }
@@ -272,9 +243,8 @@
 }
 
 .project-card:hover .project-description,
-.project-card.touch-active .project-description,
 .project-card:focus-within .project-description {
-  max-height: 90px;
+  max-height: 140px;
   opacity: 1;
   transform: translateY(0);
 }
@@ -294,9 +264,8 @@
 }
 
 .project-card:hover .project-tags,
-.project-card.touch-active .project-tags,
 .project-card:focus-within .project-tags {
-  max-height: 64px;
+  max-height: 96px;
   margin-bottom: 1rem;
   opacity: 1;
   transform: translateY(0);
@@ -324,7 +293,6 @@
 }
 
 .project-card:hover .project-links,
-.project-card.touch-active .project-links,
 .project-card:focus-within .project-links {
   opacity: 1;
   transform: translateY(0);
@@ -378,45 +346,6 @@
   opacity: 1;
 }
 
-.project-card.scroll-animate {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity var(--transition-slow), transform var(--transition-slow);
-}
-
-.project-card.in-view {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.project-card .project-image {
-  transition: all 0.6s ease;
-}
-
-.project-card .project-content {
-  transition: all 0.6s ease;
-}
-
-.project-card.scroll-animate .project-image {
-  opacity: 0.6;
-  transform: scale(1.05) translateY(20px);
-}
-
-.project-card.scroll-animate .project-content {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
-.project-card.in-view .project-image.animated {
-  opacity: 1;
-  transform: scale(1.05) translateY(0);
-}
-
-.project-card.in-view .project-content.animated {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 @media (max-width: 1400px) {
   .projects-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -445,11 +374,6 @@
     margin-bottom: 0.5rem;
   }
 
-  .project-subtitle {
-    font-size: 1.1rem;
-    margin-bottom: 0.8rem;
-  }
-
   .project-description {
     font-size: 0.85rem;
     line-height: 1.4;
@@ -460,11 +384,6 @@
     padding: 0.6rem 1.2rem;
     font-size: 0.75rem;
     margin-right: 0.6rem;
-  }
-
-  .project-card:hover .project-description,
-  .project-card:focus-within .project-description {
-    max-height: 110px;
   }
 
   .project-number {
@@ -578,10 +497,6 @@
 
   .project-title {
     font-size: 1.2rem;
-  }
-
-  .project-subtitle {
-    font-size: 1rem;
   }
 
   .project-description {
