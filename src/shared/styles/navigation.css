@@ -105,26 +105,31 @@
   border: var(--border-width-base) solid transparent;
   transition: all var(--transition-base);
   cursor: pointer;
-  animation: navLinkFadeIn 0.4s var(--ease-snappy) backwards;
 }
 
-.nav-link:nth-child(1) {
-  animation-delay: 0.2s;
-}
-.nav-link:nth-child(2) {
-  animation-delay: 0.25s;
-}
-.nav-link:nth-child(3) {
-  animation-delay: 0.3s;
-}
-.nav-link:nth-child(4) {
-  animation-delay: 0.35s;
-}
-.nav-link:nth-child(5) {
-  animation-delay: 0.4s;
-}
-.nav-link:nth-child(6) {
-  animation-delay: 0.45s;
+@media (min-width: 1025px) {
+  .nav-link {
+    animation: navLinkFadeIn 0.4s var(--ease-snappy) backwards;
+  }
+
+  .nav-link:nth-child(1) {
+    animation-delay: 0.2s;
+  }
+  .nav-link:nth-child(2) {
+    animation-delay: 0.25s;
+  }
+  .nav-link:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .nav-link:nth-child(4) {
+    animation-delay: 0.35s;
+  }
+  .nav-link:nth-child(5) {
+    animation-delay: 0.4s;
+  }
+  .nav-link:nth-child(6) {
+    animation-delay: 0.45s;
+  }
 }
 
 @keyframes navLinkFadeIn {
@@ -187,19 +192,6 @@
   100% {
     opacity: 1;
     transform: rotate(0deg) scale(1);
-  }
-}
-
-@keyframes mobileMenuSlideIn {
-  0% {
-    opacity: 0;
-    transform: translateY(-30px);
-    max-height: 0;
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-    max-height: 100vh;
   }
 }
 
@@ -294,7 +286,7 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: 100vh;
+    height: 100dvh;
     background-color: var(--color-surface);
     flex-direction: column;
     justify-content: center;
@@ -303,13 +295,12 @@
     overflow: hidden;
     visibility: hidden;
     pointer-events: none;
-    max-height: 0;
     opacity: 0;
-    transform: translateY(-20px);
-    transition: max-height 0.5s var(--ease-smooth),
-      opacity 0.5s var(--ease-smooth),
-      transform 0.5s var(--ease-smooth);
-    padding: 0;
+    transform: translateY(-16px);
+    transition: opacity 0.3s var(--ease-smooth),
+      transform 0.3s var(--ease-smooth),
+      visibility 0s linear 0.3s;
+    padding: 2rem 0;
     z-index: var(--z-nav);
   }
 
@@ -317,11 +308,11 @@
     display: flex;
     visibility: visible;
     pointer-events: auto;
-    max-height: 100vh;
     opacity: 1;
     transform: translateY(0);
-    padding: 2rem 0;
-    animation: mobileMenuSlideIn 0.6s var(--ease-snappy) forwards;
+    transition: opacity 0.3s var(--ease-smooth),
+      transform 0.3s var(--ease-smooth),
+      visibility 0s;
   }
 
   .nav-link {
@@ -346,7 +337,7 @@
   }
 
   .nav-links.active .nav-link {
-    animation: mobileLinkStagger 0.5s ease-out forwards;
+    animation: mobileLinkStagger 0.35s var(--ease-snappy) both;
   }
 
   .nav-link:hover {
@@ -375,27 +366,27 @@
   }
 
   .nav-links.active .nav-link:nth-child(1) {
-    animation-delay: 0.1s;
+    animation-delay: 0.05s;
   }
 
   .nav-links.active .nav-link:nth-child(2) {
-    animation-delay: 0.2s;
+    animation-delay: 0.1s;
   }
 
   .nav-links.active .nav-link:nth-child(3) {
-    animation-delay: 0.3s;
+    animation-delay: 0.15s;
   }
 
   .nav-links.active .nav-link:nth-child(4) {
-    animation-delay: 0.4s;
+    animation-delay: 0.2s;
   }
 
   .nav-links.active .nav-link:nth-child(5) {
-    animation-delay: 0.5s;
+    animation-delay: 0.25s;
   }
 
   .nav-links.active .nav-link:nth-child(6) {
-    animation-delay: 0.6s;
+    animation-delay: 0.3s;
   }
 }
 
@@ -436,4 +427,16 @@ html.lang-switch-restore .nav-link,
 html.lang-switch-restore .lang-switcher,
 html.lang-switch-restore .menu-toggle {
   animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .logo,
+  .nav-link,
+  .nav-links,
+  .lang-switcher,
+  .menu-toggle {
+    animation: none !important;
+    transition: none !important;
+  }
 }
